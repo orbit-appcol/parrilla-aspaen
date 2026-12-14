@@ -263,6 +263,46 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 .sync.off i{background:var(--st-aju)}
 .busy{opacity:.6;pointer-events:none}
 @media (max-width:760px){.me>div{display:none}.sync{display:none}}
+.bell{position:relative;padding:7px 11px;font-size:15px}
+.bell-n{position:absolute;top:-4px;right:-4px;background:var(--st-aju);color:#fff;font-size:10.5px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.bell-pop{width:min(360px,92vw);max-height:70vh;overflow:auto;padding:6px}
+.bell-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px}
+.noti{display:flex!important;gap:10px;align-items:flex-start;text-align:left;white-space:normal}
+.noti b{display:block;font-size:13px;line-height:1.3}
+.noti small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+.noti.urg b{color:#8a2a1e}
+.ni{font-size:16px;line-height:1.2;flex:none}
+.drawer.on ~ #nubes,.scrim.on ~ #nubes{display:none}
+#aprBanner{grid-column:1/-1}
+#aprBanner:empty{display:none}
+#nubes{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;flex-direction:column;gap:10px;width:min(340px,calc(100vw - 36px))}
+.nube{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand-2);border-radius:14px;padding:12px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);animation:nubeIn .35s ease}
+.nube.urg{border-left-color:var(--st-aju)}
+.nube b{display:block;font-size:13.5px;line-height:1.3}
+.nube small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.nb{display:flex;gap:6px;margin-top:8px}
+.nb button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:600;font-size:12px;cursor:pointer}
+.nb button:first-child{background:var(--brand);border-color:var(--brand);color:#fff}
+@keyframes nubeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.apr-banner{margin:0;background:#fff4dc;border:1px solid #efd28f;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ab-t{display:flex;flex-direction:column;min-width:220px}
+.ab-t b{font-size:15px;color:#6b4a00}
+.ab-t span{font-size:12.5px;color:#7a5a14}
+.ab-list{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.ab-list button{border:1px solid #efd28f;background:#fff;border-radius:999px;padding:5px 11px;font-weight:600;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ab-list small{color:var(--muted);font-weight:500}
+.card.pend,.mitem.pend{box-shadow:0 0 0 2px #e0a92e;animation:pendPulse 2.4s ease-in-out infinite}
+@keyframes pendPulse{50%{box-shadow:0 0 0 4px rgba(224,169,46,.35)}}
+.aj-sec{border:1px solid var(--line);border-radius:12px;padding:12px}
+.aj-sec h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.aj-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.aj-chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px;font-weight:600}
+.aj-chip button{border:0;background:#fff;width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1;color:var(--muted)}
+.aj-add{display:flex;gap:6px}
+.aj-add input{flex:1;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px}
+@media (max-width:760px){.nube:nth-child(n+2){display:none}.apr-banner{margin:0}.apr-banner .btn{width:100%;justify-content:center}#nubes{right:10px;bottom:10px}.aj-add input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.card.pend,.mitem.pend,.nube{animation:none}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 </head>
@@ -288,28 +328,39 @@ const SEDES=[
   {id:'tac',nombre:'Tacurí',tipo:'Colegio',c:'var(--s4)'},
   {id:'gen',nombre:'General',c:'var(--brand)',general:true},
 ];
-// Instagram y Facebook están conectados: se publica una vez y sale en ambas
-const REDES={igfb:{n:'Instagram + Facebook',s:'IG·FB',max:2200},app:{n:'App Aspaen (noticia)',s:'APP',max:5000}};
-const NIVELES=['Estratégica','Táctica','Operativa'];
-const FORMATOS=['Post','Carrusel','Reel','Historia','Video','Noticia'];
-const PILARES=['Vida escolar','Académico','Formación en virtudes','Eventos','Admisiones','Familias','Fechas especiales','Institucional'];
+// Listas editables en Ajustes (se cargan de la tabla "ajustes"; estos son los valores por defecto)
+const CFG={
+  pilares:['Vida escolar','Académico','Formación en virtudes','Eventos','Admisiones','Familias','Fechas especiales','Institucional'],
+  categorias:['Estratégica','Táctica','Operativa'],
+  formatos:['Post','Carrusel','Reel','Historia','Video','Noticia'],
+  redes:['Instagram','Facebook','App Aspaen'],
+};
+const CFG_INFO={pilares:'Pilares de contenido',categorias:'Categorías',formatos:'Formatos',redes:'Redes y canales'};
+// Límite de caracteres del caption por red (las que no estén aquí: 5.000)
+const LIMITES={instagram:2200,facebook:63206,tiktok:2200,linkedin:3000,x:280,twitter:280,threads:500,youtube:5000};
+const SIGLAS={instagram:'IG',facebook:'FB','app aspaen':'APP',tiktok:'TT',linkedin:'LI',youtube:'YT',whatsapp:'WA',x:'X',threads:'TH'};
+const OLD_REDES={igfb:['Instagram','Facebook'],app:['App Aspaen']};
+const limiteRed=n=>LIMITES[String(n).toLowerCase()]||5000;
+const siglaRed=n=>SIGLAS[String(n).toLowerCase()]||String(n).slice(0,3).toUpperCase();
 const ESTADOS=[
   {id:'prog',n:'Programado',c:'var(--st-prog)',d:'Idea planeada en la parrilla'},
   {id:'rev',n:'En revisión',c:'var(--st-rev)',d:'Pieza lista, pendiente de aprobación'},
   {id:'aju',n:'En ajuste',c:'var(--st-aju)',d:'Dirección general solicitó cambios'},
   {id:'apr',n:'Aprobado',c:'var(--st-apr)',d:'Listo para publicar'},
   {id:'pub',n:'Publicado',c:'var(--st-pub)',d:'Ya está en la red'},
+  {id:'noap',n:'No aprobado',c:'#5b2333',d:'Dirección general la descartó'},
 ];
 const ROLES={
-  direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true,admin:true},
-  dev:{n:'Desarrollador',c:'#555b66',aprobar:true,publicar:true,fechas:true,admin:true,oculto:true},
-  com:{n:'Comunicadora',c:'#8a5bb8',aprobar:false,publicar:true,fechas:true},
+  direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true,admin:true,ajustes:true},
+  dev:{n:'Desarrollador',c:'#555b66',aprobar:true,publicar:true,fechas:true,admin:true,oculto:true,ajustes:true},
+  com:{n:'Comunicadora',c:'#8a5bb8',aprobar:false,publicar:true,fechas:true,ajustes:true},
   cm:{n:'Community manager',c:'#d9822b',aprobar:false,publicar:true,fechas:false},
   prac:{n:'Practicante',c:'#2f7d5b',aprobar:false,publicar:false,fechas:false},
 };
 const sede=id=>SEDES.find(s=>s.id===id)||SEDES[0];
 const est=id=>ESTADOS.find(e=>e.id===id)||ESTADOS[0];
 const nivel=p=>p.nivel||'Operativa';
+const normRedes=a=>{const out=[];(a||[]).forEach(r=>(OLD_REDES[r]||[r]).forEach(x=>{if(!out.includes(x))out.push(x)}));return out.length?out:['Instagram','Facebook']};
 
 // ---------- Fechas ----------
 const pad=n=>String(n).padStart(2,'0');
@@ -425,11 +476,12 @@ async function fetchAll(table,order){
 }
 async function loadAll(){
   try{
-    const [pf,pb,hs,fs]=await Promise.all([fetchAll('perfiles'),fetchAll('publicaciones'),fetchAll('historial','created_at'),fetchAll('fechas_escolares')]);
+    const [pf,pb,hs,fs,aj]=await Promise.all([fetchAll('perfiles'),fetchAll('publicaciones'),fetchAll('historial','created_at'),fetchAll('fechas_escolares'),fetchAll('ajustes').catch(()=>[])]);
     perfiles=pf;fechas=fs;
+    aj.forEach(a=>{if(CFG[a.clave]&&Array.isArray(a.valores)&&a.valores.length)CFG[a.clave]=a.valores});
     const byPub={};hs.forEach(h=>{(byPub[h.pub_id]=byPub[h.pub_id]||[]).push(h)});
-    posts=pb.map(r=>({id:r.id,fecha:r.fecha||'',hora:(r.hora||'12:00').slice(0,5),sede:r.sede,redes:r.redes||['igfb'],formato:r.formato,pilar:r.pilar,nivel:r.nivel,titulo:r.titulo,estado:r.estado,resp:r.resp,caption:r.caption||'',hashtags:r.hashtags||'',pieza:r.pieza||'',linkPub:r.link_pub||'',creado_por:r.creado_por,hist:byPub[r.id]||[]}));
-    setSync(true);render();
+    posts=pb.map(r=>({id:r.id,fecha:r.fecha||'',hora:(r.hora||'12:00').slice(0,5),sede:r.sede,redes:normRedes(r.redes),formato:r.formato,pilar:r.pilar,nivel:r.nivel,titulo:r.titulo,estado:r.estado,resp:r.resp,caption:r.caption||'',hashtags:r.hashtags||'',pieza:r.pieza||'',linkPub:r.link_pub||'',creado_por:r.creado_por,hist:byPub[r.id]||[]}));
+    setSync(true);buildFilters();render();renderNotis();
   }catch(err){console.error(err);setSync(false);toast('No fue posible cargar la parrilla. Revisa tu conexión.')}
 }
 let reloadT;
@@ -454,8 +506,10 @@ function shellHTML(){
     <span class="sync" id="sync"><i></i> Conectando…</span>
     ${me.rol!=='direccion'?`<button class="btn" onclick="openExport()">Resumen <span class="hide-m">semanal</span></button>`:''}
     <button class="btn main" onclick="openNew()">+ Nueva publicación</button>
+    <div class="menu" id="bellWrap"><button class="btn bell" onclick="toggleBell()" aria-label="Notificaciones">🔔<span class="bell-n" id="bellN" hidden></span></button>
+      <div class="menu-pop bell-pop" id="bellPop"></div></div>
     <div class="menu"><button class="btn me" onclick="toggleMenu()" aria-label="Mi cuenta" style="padding:4px 10px 4px 4px"><span class="av" style="--ac:${r.c}">${esc(ini(me.nombre))}</span><div><b>${esc(me.nombre)}</b><small>${r.n}</small></div></button>
-      <div class="menu-pop" id="menuPop"><button onclick="changePassword()">Cambiar contraseña</button><button onclick="logout()">Cerrar sesión</button></div></div>
+      <div class="menu-pop" id="menuPop">${r.ajustes?'<button onclick="openAjustes()">Ajustes</button>':''}<button onclick="changePassword()">Cambiar contraseña</button><button onclick="logout()">Cerrar sesión</button></div></div>
   </div>
   <div class="bar">
     <div class="seg" id="views">
@@ -472,6 +526,7 @@ function shellHTML(){
   </div>
 </header>
 <main>
+  <div id="aprBanner"></div>
   <section id="view"></section>
   <aside class="side">
     <div class="panel"><h3 id="kTitle">Este mes</h3><div class="kpis" id="kpis"></div></div>
@@ -484,7 +539,8 @@ function shellHTML(){
 </main>`;
 }
 function toggleMenu(force){const m=document.getElementById('menuPop');if(m)m.classList.toggle('on',force);}
-document.addEventListener('click',e=>{if(!e.target.closest('.menu'))toggleMenu(false)});
+function toggleBell(force){const m=document.getElementById('bellPop');if(m)m.classList.toggle('on',force);}
+document.addEventListener('click',e=>{if(!e.target.closest('.menu')){toggleMenu(false);toggleBell(false)}});
 document.addEventListener('click',e=>{const b=e.target.closest('#views button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b));render()});
 
 function move(n){if(view==='semana')cursor=addD(cursor,7*n);else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()+n,1);const t=new Date();selDay=(cursor.getMonth()===t.getMonth()&&cursor.getFullYear()===t.getFullYear())?TODAY:iso(cursor)}render()}
@@ -492,9 +548,9 @@ function goToday(){cursor=new Date();selDay=TODAY;render()}
 
 function buildFilters(){
   document.getElementById('sedeChips').innerHTML=`<button class="chip" onclick="soloGrupo('Preescolar')">Preescolares</button><button class="chip" onclick="soloGrupo('Colegio')">Colegios</button><button class="chip" onclick="soloGrupo('')">Todas</button><span style="width:1px;background:var(--line);margin:0 2px"></span>`+SEDES.map(s=>`<button class="chip ${sedeOn.has(s.id)?'on':''}" title="${s.tipo||'Las 4 sedes'}" onclick="toggleSede('${s.id}')"><span class="dot" style="background:${s.c}"></span>${s.nombre}</button>`).join('');
-  document.getElementById('fNet').innerHTML='<option value="">Redes</option>'+Object.entries(REDES).map(([k,r])=>`<option value="${k}">${r.n}</option>`).join('');
+  document.getElementById('fNet').innerHTML='<option value="">Redes</option>'+CFG.redes.map(r=>`<option>${esc(r)}</option>`).join('');
   document.getElementById('fSt').innerHTML='<option value="">Estados</option>'+ESTADOS.map(e=>`<option value="${e.id}">${e.n}</option>`).join('');
-  document.getElementById('fNiv').innerHTML='<option value="">Categorías</option>'+NIVELES.map(n=>`<option>${n}</option>`).join('');
+  document.getElementById('fNiv').innerHTML='<option value="">Categorías</option>'+CFG.categorias.map(n=>`<option>${esc(n)}</option>`).join('');
   document.getElementById('fNet').value=selNet;document.getElementById('fSt').value=selSt;document.getElementById('fNiv').value=selNiv;
 }
 function readFilters(){selNet=document.getElementById('fNet').value;selSt=document.getElementById('fSt').value;selNiv=document.getElementById('fNiv').value}
@@ -502,7 +558,7 @@ function soloGrupo(t){sedeOn.clear();SEDES.forEach(s=>{if(!t||s.tipo===t||s.gene
 function toggleSede(id){if(sedeOn.has(id)&&sedeOn.size>1)sedeOn.delete(id);else sedeOn.add(id);buildFilters();render()}
 const visible=p=>sedeOn.has(p.sede)&&(!selNet||p.redes.includes(selNet))&&(!selSt||p.estado===selSt)&&(!selNiv||nivel(p)===selNiv);
 const marcas=k=>fechas.filter(f=>f.fecha===k&&(f.sede==='gen'||sedeOn.has(f.sede)));
-const netTags=p=>p.redes.map(r=>`<span class="net">${REDES[r]?REDES[r].s:r}</span>`).join('');
+const netTags=p=>p.redes.map(r=>`<span class="net" title="${esc(r)}">${esc(siglaRed(r))}</span>`).join('');
 const badge=p=>{const e=est(p.estado);return`<span class="badge" style="--sc:${e.c}">${e.n}</span>`};
 const isImg=v=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(v);
 
@@ -513,9 +569,10 @@ function render(){
   if(view==='mes')v.innerHTML=renderMonth();
   else if(view==='semana')v.innerHTML=renderWeek();
   else v.innerHTML=renderList();
-  renderSide();
+  renderSide();renderBanner();
 }
-function cardHTML(p){return`<div class="card" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="openPost('${p.id}')">
+const pendCls=p=>R().aprobar&&p.estado==='rev'?' pend':'';
+function cardHTML(p){return`<div class="card${pendCls(p)}" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="openPost('${p.id}')">
   ${thumbFor(p)}
   <div class="meta"><span>${p.hora} · ${esc(sede(p.sede).nombre)}</span></div>
   <h4>${esc(p.titulo)}</h4>
@@ -538,7 +595,7 @@ function renderMonth(){
     cells+=`<div class="mcell ${d.getMonth()!==m?'out':''} ${k===TODAY?'today':''} ${k===selDay?'sel':''}" onclick="dayClick('${k}')" ondragover="dragOver(event)" ondragleave="this.classList.remove('drop')" ondrop="dropOn(event,'${k}')">
       <span class="dnum">${d.getDate()}</span>
       ${marcas(k).map(markHTML).join('')}
-      ${items.slice(0,3).map(p=>`<div class="mitem" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="event.stopPropagation();openPost('${p.id}')" title="${esc(sede(p.sede).nombre+' · '+p.titulo)}"><i class="st" style="background:${est(p.estado).c}"></i><span>${esc(p.titulo)}</span></div>`).join('')}
+      ${items.slice(0,3).map(p=>`<div class="mitem${pendCls(p)}" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="event.stopPropagation();openPost('${p.id}')" title="${esc(sede(p.sede).nombre+' · '+p.titulo)}"><i class="st" style="background:${est(p.estado).c}"></i><span>${esc(p.titulo)}</span></div>`).join('')}
       ${items.length>3?`<div class="more">+${items.length-3} más</div>`:''}
       <div class="mdots">${marcas(k).length?'<b></b>':''}${items.slice(0,4).map(p=>`<i style="--c:${sede(p.sede).c}"></i>`).join('')}</div>
     </div>`;
@@ -581,7 +638,7 @@ function renderSide(){
   document.getElementById('kTitle').textContent=label;
   const c=id=>inR.filter(p=>p.estado===id).length;
   document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${inR.length}</b><span>Publicaciones</span></div><div class="kpi"><b>${c('rev')}</b><span>Por aprobar</span></div><div class="kpi"><b>${c('aju')}</b><span>En ajuste</span></div><div class="kpi"><b>${c('pub')}</b><span>Publicadas</span></div>`;
-  const dir=me.rol==='direccion';
+  const dir=!!R().aprobar;
   const list=posts.filter(p=>(dir?p.estado==='rev':(p.estado==='rev'||p.estado==='aju'))&&sedeOn.has(p.sede)).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9'));
   document.getElementById('inboxTitle').textContent=dir?'Pendientes de tu aprobación':'En revisión y ajuste';
   document.getElementById('inbox').innerHTML=list.length?list.map(p=>`<div class="inbox-item" onclick="openPost('${p.id}')"><i class="st" style="background:${est(p.estado).c};margin-top:5px"></i><div><b>${esc(p.titulo)}</b><small>${esc(sede(p.sede).nombre)}${p.fecha?' · '+fmtShort(p.fecha):''} · ${est(p.estado).n}</small></div></div>`).join(''):'<p class="empty">No hay publicaciones pendientes.</p>';
@@ -597,17 +654,18 @@ function renderSide(){
 // =============================================================
 // Ficha de la publicación
 // =============================================================
-const canEdit=p=>p.estado==='pub'||p.estado==='apr'?!!R().admin:true;
+const canEdit=p=>['pub','apr','noap'].includes(p.estado)?!!R().admin:true;
+const canPublish=p=>!!R().publicar||(!!p.resp&&p.resp===me.id);
 const canDelete=p=>!!R().admin||(p.creado_por===me.id&&p.estado!=='pub');
 function openNew(fecha){
-  draft={id:'nuevo',fecha:fecha===''?'':(fecha||iso(cursor<new Date()?new Date():cursor)),hora:'12:00',sede:[...sedeOn].find(x=>x!=='gen')||'tay',redes:['igfb'],formato:'Post',pilar:PILARES[0],nivel:'Operativa',titulo:'',estado:'prog',resp:R().oculto?null:me.id,caption:'',pieza:'',linkPub:'',hashtags:'#AspaenCali',creado_por:me.id,hist:[]};
+  draft={id:'nuevo',fecha:fecha===''?'':(fecha||iso(cursor<new Date()?new Date():cursor)),hora:'12:00',sede:[...sedeOn].find(x=>x!=='gen')||'tay',redes:CFG.redes.filter(r=>/^(instagram|facebook)$/i.test(r)).length?CFG.redes.filter(r=>/^(instagram|facebook)$/i.test(r)):[CFG.redes[0]],formato:CFG.formatos[0],pilar:CFG.pilares[0],nivel:CFG.categorias.includes('Operativa')?'Operativa':CFG.categorias[0],titulo:'',estado:'prog',resp:R().oculto?null:me.id,caption:'',pieza:'',linkPub:'',hashtags:'#AspaenCali',creado_por:me.id,hist:[]};
   openPost('nuevo');
 }
 const getPost=id=>id==='nuevo'?draft:posts.find(x=>x.id===id);
 function openPost(id){
   const p=getPost(id);if(!p)return;openId=id;
   const edit=canEdit(p),dis=edit?'':'disabled';
-  const flow=['prog','rev','apr','pub'].map(s=>`<span class="${p.estado===s||(s==='rev'&&p.estado==='aju')?'on':''}" style="--sc:${(p.estado==='aju'&&s==='rev')?'var(--st-aju)':est(s).c}">${s==='rev'&&p.estado==='aju'?'En ajuste':est(s).n}</span>`).join('<em>→</em>');
+  const flow=p.estado==='noap'?`<span class="on" style="--sc:${est('noap').c}">No aprobado</span>`:['prog','rev','apr','pub'].map(s=>`<span class="${p.estado===s||(s==='rev'&&p.estado==='aju')?'on':''}" style="--sc:${(p.estado==='aju'&&s==='rev')?'var(--st-aju)':est(s).c}">${s==='rev'&&p.estado==='aju'?'En ajuste':est(s).n}</span>`).join('<em>→</em>');
   const team=perfiles.filter(x=>(x.activo&&!(ROLES[x.rol]||{}).oculto)||x.id===p.resp);
   const d=document.getElementById('drawer');
   d.innerHTML=`
@@ -617,30 +675,31 @@ function openPost(id){
     <label class="f">Título interno<input id="e_titulo" value="${esc(p.titulo)}" placeholder="Ej. Novena de Navidad" ${dis}></label>
     <div class="row3">
       <label class="f">Fecha <span style="font-weight:500">(vacía = banco de ideas)</span><input type="date" id="e_fecha" value="${p.fecha}" ${dis}></label>
-      <label class="f">Hora<input type="time" id="e_hora" value="${p.hora}" ${dis}></label>
+      <label class="f">Hora de publicación<input type="time" id="e_hora" value="${p.hora}" ${dis}></label>
       <label class="f">Sede<select id="e_sede" ${dis}>${SEDES.map(s=>`<option value="${s.id}" ${s.id===p.sede?'selected':''}>${s.nombre}${s.tipo?' · '+s.tipo:' · las 4 sedes'}</option>`).join('')}</select></label>
     </div>
     <div class="row3">
-      <label class="f">Formato<select id="e_formato" ${dis}>${FORMATOS.map(f=>`<option ${f===p.formato?'selected':''}>${f}</option>`).join('')}</select></label>
-      <label class="f">Pilar<select id="e_pilar" ${dis}>${PILARES.map(f=>`<option ${f===p.pilar?'selected':''}>${f}</option>`).join('')}</select></label>
-      <label class="f">Categoría<select id="e_nivel" ${dis}>${NIVELES.map(f=>`<option ${f===nivel(p)?'selected':''}>${f}</option>`).join('')}</select></label>
+      ${selOtro('e_formato','Formato',CFG.formatos,p.formato,dis)}
+      ${selOtro('e_pilar','Pilar',CFG.pilares,p.pilar,dis)}
+      ${selOtro('e_nivel','Categoría',CFG.categorias,nivel(p),dis)}
     </div>
     <div class="row">
       <label class="f">Responsable<select id="e_resp" ${dis}><option value="">Sin asignar</option>${team.map(x=>`<option value="${x.id}" ${x.id===p.resp?'selected':''}>${esc(x.nombre)} · ${ROLES[x.rol].n}</option>`).join('')}</select></label>
     </div>
     <div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px">Dónde se publica</div>
-      <div class="nets" id="e_redes">${Object.entries(REDES).map(([k,r])=>`<label><input type="checkbox" value="${k}" ${p.redes.includes(k)?'checked':''} ${dis} onchange="countCap()">${r.n}</label>`).join('')}</div></div>
+      <div class="nets" id="e_redes">${[...CFG.redes,...p.redes.filter(r=>!CFG.redes.includes(r))].map(r=>`<label><input type="checkbox" value="${esc(r)}" ${p.redes.includes(r)?'checked':''} ${dis} onchange="countCap()">${esc(r)}</label>`).join('')}<label><input type="checkbox" id="e_red_otra_chk" ${dis} onchange="document.getElementById('e_red_otra').style.display=this.checked?'':'none';countCap()">Otra</label></div>
+      <input id="e_red_otra" placeholder="¿Cuál? Ej. TikTok, LinkedIn" style="display:none;margin-top:6px;width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px" ${dis}></div>
     <label class="f">Caption<textarea id="e_caption" placeholder="Texto de la publicación…" oninput="countCap()" ${dis}>${esc(p.caption)}</textarea></label>
     <div class="count" id="capCount"></div>
     <label class="f">Hashtags<input id="e_hashtags" value="${esc(p.hashtags)}" ${dis}></label>
     <label class="f">Pieza terminada (link de Drive, Canva o imagen)<input id="e_pieza" value="${esc(p.pieza)}" placeholder="https://drive.google.com/…" oninput="prevPieza()" ${dis}></label>
     <div class="preview" id="pv"></div>
-    ${p.estado==='pub'||p.estado==='apr'?`<label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(R().publicar||R().admin)?'':'disabled'}></label>`:''}
+    ${p.estado==='pub'||p.estado==='apr'?`<label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(canPublish(p)||R().admin)?'':'disabled'}></label>`:''}
     ${id!=='nuevo'?`<div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">Historial y comentarios</div>
       <div class="hist">${p.hist.map(h=>{const a=perfil(h.autor)||{nombre:'Usuario',rol:'prac'};return`<div class="hi ${h.ajuste?'aj':''}"><span class="av" style="--ac:${ROLES[a.rol].c}">${esc(ini(a.nombre))}</span><div class="bub">${esc(h.texto)}<small>${esc(a.nombre)} · ${new Date(h.created_at).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}, ${new Date(h.created_at).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</small></div></div>`}).join('')||'<p class="empty">Sin movimientos todavía.</p>'}</div>
       <div style="display:flex;gap:6px;margin-top:8px"><input id="e_com" placeholder="Escribe un comentario…" style="flex:1;border:1px solid var(--line);border-radius:999px;padding:7px 12px" onkeydown="if(event.key==='Enter')comment()"><button class="btn" onclick="comment()">Enviar</button></div>
     </div>`:''}
-    ${!edit?`<p class="note">${p.estado==='apr'?'Publicación aprobada: solo Dirección general puede modificarla. Si se requiere un cambio, solicita que la devuelva a ajuste.':'Publicación ya publicada: solo Dirección general puede modificarla.'}</p>`:''}
+    ${!edit?`<p class="note">${p.estado==='apr'?'Publicación aprobada: solo Dirección general puede modificarla. Si se requiere un cambio, solicita que la devuelva a ajuste.':p.estado==='noap'?'Publicación no aprobada por Dirección general. Solo Dirección general puede reabrirla.':'Publicación ya publicada: solo Dirección general puede modificarla.'}</p>`:''}
   </div>
   <div class="df" id="actions"></div>`;
   d.classList.remove('busy');d.classList.add('on');d.setAttribute('aria-hidden','false');document.getElementById('scrim').classList.add('on');
@@ -648,9 +707,9 @@ function openPost(id){
 }
 function countCap(){
   const t=document.getElementById('e_caption');if(!t)return;
-  const reds=[...document.querySelectorAll('#e_redes input:checked')].map(i=>i.value);
-  const n=t.value.length,lim=reds.length?Math.min(...reds.map(r=>REDES[r].max)):2200,who=reds.find(r=>REDES[r].max===lim);
-  document.getElementById('capCount').innerHTML=`<span class="${n>lim?'bad':''}">${n} / ${lim.toLocaleString('es-CO')}</span> caracteres${who?' (límite de '+REDES[who].n+')':''}`;
+  const reds=redesMarcadas();
+  const n=t.value.length,lim=reds.length?Math.min(...reds.map(limiteRed)):2200,who=reds.find(r=>limiteRed(r)===lim);
+  document.getElementById('capCount').innerHTML=`<span class="${n>lim?'bad':''}">${n} / ${lim.toLocaleString('es-CO')}</span> caracteres${who?' (límite de '+esc(who)+')':''}`;
 }
 function prevPieza(){
   const v=((document.getElementById('e_pieza')||{}).value||'').trim(),pv=document.getElementById('pv');if(!pv)return;
@@ -658,12 +717,24 @@ function prevPieza(){
   const kind=/canva/.test(v)?'Diseño en Canva':/drive|docs\.google/.test(v)?'Archivo en Google Drive':/youtu|vimeo/.test(v)?'Video':'Enlace';
   pv.innerHTML=`${isImg(v)?`<div class="img" style="background-image:url('${esc(v)}');background-size:cover"></div>`:`<div class="img" style="aspect-ratio:auto;padding:28px">${kind}<br><small style="font-weight:500">Se abre en una pestaña nueva para revisarla</small></div>`}<div class="lk">🔗 <a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></div>`;
 }
+// Lista desplegable con "Otro…" que deja escribir el valor
+function selOtro(id,label,lista,valor,dis){
+  const otro=valor&&!lista.includes(valor);
+  return`<label class="f">${label}<select id="${id}" ${dis} onchange="document.getElementById('${id}_otro').style.display=this.value==='__otro'?'':'none'">${lista.map(f=>`<option ${f===valor?'selected':''}>${esc(f)}</option>`).join('')}<option value="__otro" ${otro?'selected':''}>Otro…</option></select><input id="${id}_otro" placeholder="¿Cuál?" value="${otro?esc(valor):''}" style="display:${otro?'':'none'};margin-top:6px" ${dis}></label>`;
+}
+const valOtro=id=>{const v=document.getElementById(id).value;return v==='__otro'?(document.getElementById(id+'_otro').value.trim()||'Otro'):v};
+function redesMarcadas(){
+  const r=[...document.querySelectorAll('#e_redes input:checked')].filter(i=>i.id!=='e_red_otra_chk').map(i=>i.value);
+  const chk=document.getElementById('e_red_otra_chk'),txt=document.getElementById('e_red_otra');
+  if(chk&&chk.checked&&txt&&txt.value.trim())txt.value.split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!r.includes(x))r.push(x)});
+  return r;
+}
 function collect(p){
   const g=id=>{const el=document.getElementById(id);return el?el.value:undefined};
   if(!document.getElementById('e_titulo').disabled){
-    Object.assign(p,{titulo:g('e_titulo').trim()||'Sin título',fecha:g('e_fecha'),hora:g('e_hora')||'12:00',sede:g('e_sede'),formato:g('e_formato'),pilar:g('e_pilar'),nivel:g('e_nivel'),resp:g('e_resp')||null,caption:g('e_caption'),hashtags:g('e_hashtags'),pieza:g('e_pieza').trim(),
-      redes:[...document.querySelectorAll('#e_redes input:checked')].map(i=>i.value)});
-    if(!p.redes.length)p.redes=['igfb'];
+    Object.assign(p,{titulo:g('e_titulo').trim()||'Sin título',fecha:g('e_fecha'),hora:g('e_hora')||'12:00',sede:g('e_sede'),formato:valOtro('e_formato'),pilar:valOtro('e_pilar'),nivel:valOtro('e_nivel'),resp:g('e_resp')||null,caption:g('e_caption'),hashtags:g('e_hashtags'),pieza:g('e_pieza').trim(),
+      redes:redesMarcadas()});
+    if(!p.redes.length)p.redes=[CFG.redes[0]||'Instagram'];
   }
   const lp=document.getElementById('e_linkPub');if(lp&&!lp.disabled)p.linkPub=lp.value.trim();
 }
@@ -673,9 +744,10 @@ function renderActions(p){
   else{
     if(edit)a.push(`<button class="btn" onclick="act('guardar')">Guardar</button>`);
     if((p.estado==='prog'||p.estado==='aju')&&edit)a.push(`<button class="btn main" onclick="act('rev')">Enviar a revisión</button>`);
-    if(p.estado==='rev'&&r.aprobar){a.push(`<button class="btn warn" onclick="act('aju')">Solicitar ajustes</button>`);a.push(`<button class="btn ok" onclick="act('apr')">Aprobar</button>`)}
+    if(p.estado==='rev'&&r.aprobar){a.push(`<button class="btn warn" onclick="act('aju')">Solicitar ajustes</button>`);a.push(`<button class="btn warn" style="border-color:#5b2333;color:#5b2333" onclick="act('noap')">No aprobar</button>`);a.push(`<button class="btn ok" onclick="act('apr')">Aprobar</button>`)}
+    if(p.estado==='noap'&&r.aprobar)a.push(`<button class="btn" onclick="act('aju')">Reabrir y solicitar ajustes</button>`);
     if(p.estado==='rev'&&!r.aprobar)a.push(`<span class="note" style="flex:1">Pendiente de aprobación de Dirección general.</span>`);
-    if(p.estado==='apr'&&r.publicar)a.push(`<button class="btn main" onclick="act('pub')">Marcar como publicada</button>`);
+    if(p.estado==='apr'&&canPublish(p))a.push(`<button class="btn main" onclick="act('pub')">Marcar como publicada</button>`);
     if(p.estado==='apr'&&r.aprobar)a.push(`<button class="btn warn" onclick="act('aju')">Devolver a ajuste</button>`);
     if(canDelete(p))a.push(`<button class="btn" style="margin-left:auto;color:var(--st-aju)" onclick="act('borrar')">Eliminar</button>`);
     a.push(`<button class="btn" ${canDelete(p)?'':'style="margin-left:auto"'} onclick="act('dup')">Duplicar a otra sede</button>`);
@@ -703,6 +775,7 @@ async function act(k){
     }
     const prev=p.estado;let texto=null,ajuste=false;
     if(k==='aju'){const m=prompt('Describe los ajustes que se requieren:');if(m===null)return;texto='Solicitó ajustes: '+(m.trim()||'sin detalle');ajuste=true}
+    if(k==='noap'){const m=prompt('¿Por qué no se aprueba? (opcional)','');if(m===null)return;texto='No aprobó la publicación'+(m.trim()?': '+m.trim():'');ajuste=true}
     if(k==='pub'&&!document.getElementById('e_linkPub').value.trim()){const l=prompt('Pega el link de la publicación (opcional):','');if(l===null)return;document.getElementById('e_linkPub').value=l.trim()}
     if(k==='rev'&&!document.getElementById('e_pieza').value.trim()&&!confirm('Aún no hay link de la pieza. ¿Enviar a revisión de todas formas?'))return;
     collect(p);
@@ -712,7 +785,7 @@ async function act(k){
       const {data,error}=await sb.from('publicaciones').insert({...toRow(p),estado:'prog',creado_por:me.id}).select('id').single();if(error)throw error;
       id=data.id;await addHist(id,p.fecha?'Creó la publicación':'Guardó la idea en el banco de ideas');draft=null;
     }
-    const next={rev:'rev',apr:'apr',aju:'aju',pub:'pub'}[k]||(id===p.id?prev:'prog');
+    const next={rev:'rev',apr:'apr',aju:'aju',pub:'pub',noap:'noap'}[k]||(id===p.id?prev:'prog');
     if(id===p.id||next!=='prog'){
       const {error}=await sb.from('publicaciones').update({...toRow(p),estado:next}).eq('id',id);if(error)throw error;
     }
@@ -720,6 +793,7 @@ async function act(k){
     if(k==='apr'){await addHist(id,'Aprobó la publicación');toast('Publicación aprobada')}
     if(k==='aju'){await addHist(id,texto,true);toast(prev==='apr'?'Devuelta a ajuste':'Ajustes solicitados')}
     if(k==='pub'){await addHist(id,'Marcó como publicada');toast('Marcada como publicada')}
+    if(k==='noap'){await addHist(id,texto,true);toast('Marcada como no aprobada')}
     if(k==='guardar')toast('Cambios guardados');
     await loadAll();openPost(id);
   }catch(err){console.error(err);toast(errMsg(err));box.classList.remove('busy')}
@@ -733,6 +807,82 @@ function closeD(skip){
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('drawer').classList.contains('on'))closeD()});
 let tt;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+
+// =============================================================
+// Avisos: pendientes de aprobación, por publicar, ajustes…
+// =============================================================
+function minutosPara(p){if(!p.fecha)return null;const[h,m]=(p.hora||'12:00').split(':').map(Number);const d=parse(p.fecha);d.setHours(h||0,m||0,0,0);return(d-new Date())/60000}
+function tiempo(min){const a=Math.abs(min);const t=a<60?Math.max(1,Math.round(a))+' min':a<1440?Math.round(a/60)+' h':Math.round(a/1440)+(Math.round(a/1440)===1?' día':' días');return min>=0?'en '+t:'hace '+t}
+function getNotis(){
+  const r=R(),out=[];
+  posts.forEach(p=>{
+    const t=minutosPara(p),mia=p.resp===me.id||p.creado_por===me.id,lugar=sede(p.sede).nombre;
+    const cuando=p.fecha?`${fmtShort(p.fecha)}, ${p.hora} · ${lugar}`:lugar;
+    if(p.estado==='rev'&&r.aprobar)out.push({id:'rev-'+p.id,pid:p.id,tipo:'aprobar',urg:t!==null&&t<2880,t,txt:'Pendiente de tu aprobación: '+p.titulo,sub:t===null?cuando:(t<0?'Debía publicarse '+tiempo(t):'Se publica '+tiempo(t))+' · '+lugar});
+    if(p.estado==='apr'&&canPublish(p)&&t!==null&&t<1440)out.push({id:'pub-'+p.id+(t<0?'-tarde':''),pid:p.id,tipo:'publicar',urg:true,t,txt:(t<0?'Publicación atrasada: ':'Publicar '+tiempo(t)+': ')+p.titulo,sub:cuando+' · ya está aprobada'});
+    if(p.estado==='aju'&&mia){const u=[...p.hist].reverse().find(h=>h.ajuste);out.push({id:'aju-'+p.id+'-'+(u?u.id:''),pid:p.id,tipo:'ajuste',urg:true,t,txt:'Ajustes solicitados: '+p.titulo,sub:u?u.texto.replace(/^Solicitó ajustes: /,''):cuando})}
+    if(p.estado==='noap'&&mia)out.push({id:'noap-'+p.id,pid:p.id,tipo:'noap',urg:false,t,txt:'No aprobada: '+p.titulo,sub:cuando});
+    if(p.estado==='prog'&&mia&&t!==null&&t>0&&t<2880)out.push({id:'tarde-'+p.id,pid:p.id,tipo:'tarde',urg:true,t,txt:p.titulo+' se publica '+tiempo(t)+' y aún no está en revisión',sub:'Envíala a revisión cuanto antes · '+lugar});
+    if(p.estado==='rev'&&!r.aprobar&&mia&&t!==null&&t>0&&t<1440)out.push({id:'esp-'+p.id,pid:p.id,tipo:'espera',urg:false,t,txt:p.titulo+' se publica '+tiempo(t)+' y sigue esperando aprobación',sub:lugar});
+  });
+  return out.sort((a,b)=>(b.urg-a.urg)||((a.t??9e9)-(b.t??9e9)));
+}
+const NOTI_ICON={aprobar:'🕓',publicar:'📣',ajuste:'✏️',noap:'⛔',tarde:'⏰',espera:'⏳'};
+const vistasKey=()=>'parrilla-vistas-'+me.id;
+function getVistas(){try{return new Set(JSON.parse(localStorage.getItem(vistasKey())||'[]'))}catch(e){return new Set()}}
+function setVista(id){const v=getVistas();v.add(id);try{localStorage.setItem(vistasKey(),JSON.stringify([...v].slice(-400)))}catch(e){}}
+function renderNotis(){
+  if(!me||!document.getElementById('bellPop'))return;
+  const n=getNotis();
+  const bn=document.getElementById('bellN');bn.hidden=!n.length;bn.textContent=n.length>9?'9+':n.length;
+  document.getElementById('bellPop').innerHTML=`<div class="bell-h">Avisos</div>`+(n.length?n.map(x=>`<button class="noti ${x.urg?'urg':''}" onclick="abrirNoti('${x.id}','${x.pid}')"><span class="ni">${NOTI_ICON[x.tipo]}</span><span><b>${esc(x.txt)}</b><small>${esc(x.sub)}</small></span></button>`).join(''):'<p class="empty" style="padding:6px 10px">No tienes avisos pendientes.</p>');
+  // Nubes: avisos nuevos que aún no has visto (máximo 3)
+  const vistas=getVistas(),nuevas=n.filter(x=>!vistas.has(x.id)).slice(0,3);
+  let box=document.getElementById('nubes');if(!box){box=document.createElement('div');box.id='nubes';document.body.appendChild(box)}
+  box.innerHTML=nuevas.map(x=>`<div class="nube ${x.urg?'urg':''}" data-id="${x.id}"><span class="ni">${NOTI_ICON[x.tipo]}</span><div><b>${esc(x.txt)}</b><small>${esc(x.sub)}</small><div class="nb"><button onclick="abrirNoti('${x.id}','${x.pid}')">Ver</button><button onclick="cerrarNube('${x.id}')">Entendido</button></div></div></div>`).join('');
+  renderBanner();
+}
+function cerrarNube(id){setVista(id);const el=document.querySelector(`.nube[data-id="${id}"]`);if(el)el.remove()}
+function abrirNoti(id,pid){setVista(id);toggleBell(false);cerrarNube(id);openPost(pid)}
+function renderBanner(){
+  const el=document.getElementById('aprBanner');if(!el)return;
+  if(!R().aprobar){el.innerHTML='';return}
+  const pend=posts.filter(p=>p.estado==='rev').sort((a,b)=>(minutosPara(a)??9e9)-(minutosPara(b)??9e9));
+  if(!pend.length){el.innerHTML='';return}
+  el.innerHTML=`<div class="apr-banner"><div class="ab-t"><b>${pend.length===1?'Tienes 1 publicación pendiente de aprobación':'Tienes '+pend.length+' publicaciones pendientes de aprobación'}</b><span>Revísalas para que el equipo pueda publicarlas a tiempo.</span></div><div class="ab-list">${pend.slice(0,4).map(p=>{const t=minutosPara(p);return`<button onclick="openPost('${p.id}')"><i class="st" style="background:${sede(p.sede).c}"></i>${esc(p.titulo)}<small>${t===null?'sin fecha':(t<0?'atrasada':tiempo(t))}</small></button>`}).join('')}${pend.length>4?`<button onclick="selSt='rev';buildFilters();view='lista';render()">Ver todas (${pend.length})</button>`:''}</div><button class="btn ok" onclick="openPost('${pend[0].id}')">Revisar ahora</button></div>`;
+}
+setInterval(()=>{if(me)renderNotis()},5*60*1000);
+
+// =============================================================
+// Ajustes: listas editables
+// =============================================================
+let AJ=null;
+function openAjustes(){
+  toggleMenu(false);if(!R().ajustes)return;openId=null;
+  AJ=JSON.parse(JSON.stringify(CFG));drawAjustes();
+  document.getElementById('drawer').classList.add('on');document.getElementById('scrim').classList.add('on');
+}
+function drawAjustes(){
+  const d=document.getElementById('drawer');d.classList.remove('busy');
+  d.innerHTML=`<div class="dh"><h2>Ajustes</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
+  <div class="db">
+    <p class="note">Estas listas aparecen al crear o editar una publicación. Quitar un elemento no cambia las publicaciones que ya lo usan. En cada lista también existe la opción "Otro", para escribir un valor distinto.</p>
+    ${Object.keys(CFG_INFO).map(k=>`<div class="aj-sec"><h3>${CFG_INFO[k]}</h3>
+      <div class="aj-chips">${AJ[k].map((v,i)=>`<span class="aj-chip">${esc(v)}<button onclick="ajQuitar('${k}',${i})" aria-label="Quitar ${esc(v)}">×</button></span>`).join('')||'<span class="empty">Lista vacía</span>'}</div>
+      <div class="aj-add"><input id="aj_${k}" placeholder="Agregar…" onkeydown="if(event.key==='Enter')ajAgregar('${k}')"><button class="btn" onclick="ajAgregar('${k}')">Agregar</button></div></div>`).join('')}
+  </div>
+  <div class="df"><button class="btn" onclick="closeD()">Cancelar</button><button class="btn main" style="margin-left:auto" onclick="ajGuardar()">Guardar cambios</button></div>`;
+}
+function ajAgregar(k){const i=document.getElementById('aj_'+k);const v=i.value.trim();if(!v)return;if(AJ[k].some(x=>x.toLowerCase()===v.toLowerCase())){toast('Ese elemento ya está en la lista');return}AJ[k].push(v);drawAjustes();setTimeout(()=>document.getElementById('aj_'+k).focus(),0)}
+function ajQuitar(k,i){if(AJ[k].length<=1){toast('La lista debe tener al menos un elemento');return}AJ[k].splice(i,1);drawAjustes()}
+async function ajGuardar(){
+  const d=document.getElementById('drawer');d.classList.add('busy');
+  try{
+    const rows=Object.keys(CFG_INFO).map(k=>({clave:k,valores:AJ[k],updated_at:new Date().toISOString()}));
+    const {error}=await sb.from('ajustes').upsert(rows);if(error)throw error;
+    Object.assign(CFG,AJ);toast('Ajustes guardados');closeD();buildFilters();render();
+  }catch(err){console.error(err);d.classList.remove('busy');toast(errMsg(err))}
+}
 
 // ---------- Arrastrar y soltar ----------
 function dragStart(e,id){e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move'}
@@ -784,7 +934,7 @@ function exportItems(){const s=monday(cursor),e=addD(s,6);return{s,e,items:posts
 function exportText(){const{s,e,items}=exportItems();
   let t=`*Parrilla de contenido · Aspaen Cali*\nSemana del ${s.toLocaleDateString('es-CO',{day:'numeric',month:'long'})} al ${e.toLocaleDateString('es-CO',{day:'numeric',month:'long'})}\n`;
   let day='';items.forEach(p=>{if(p.fecha!==day){day=p.fecha;t+=`\n*${cap(fmtLong(p.fecha))}*\n`}
-    t+=`• ${p.hora} · ${sede(p.sede).nombre} · ${p.redes.map(r=>REDES[r].s).join('/')} · ${p.formato}: ${p.titulo} [${est(p.estado).n}]${p.pieza?'\n   Pieza: '+p.pieza:''}\n`});
+    t+=`• ${p.hora} · ${sede(p.sede).nombre} · ${p.redes.map(siglaRed).join('/')} · ${p.formato}: ${p.titulo} [${est(p.estado).n}]${p.pieza?'\n   Pieza: '+p.pieza:''}\n`});
   t+=`\nTotal: ${items.length} publicaciones · ${items.filter(p=>p.estado==='rev').length} pendientes de aprobación`;return t}
 function openExport(){
   const{s,e,items}=exportItems();openId=null;
@@ -797,7 +947,7 @@ function openExport(){
       <h2 style="margin:0 0 2px">Parrilla de contenido · Aspaen Cali</h2>
       <p style="margin:0 0 12px;color:var(--muted)">Semana del ${s.toLocaleDateString('es-CO',{day:'numeric',month:'long'})} al ${e.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})} · ${items.length} publicaciones</p>
       ${items.length?items.map(p=>`<div style="border:1px solid var(--line);border-left:4px solid ${sede(p.sede).c};border-radius:8px;padding:8px 10px;margin-bottom:8px;break-inside:avoid">
-        <div style="font-size:12px;color:var(--muted);font-weight:600">${cap(fmtLong(p.fecha))} · ${p.hora} · ${esc(sede(p.sede).nombre)} · ${p.redes.map(r=>REDES[r].n).join(', ')} · ${esc(p.formato)} · ${nivel(p)}</div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600">${cap(fmtLong(p.fecha))} · ${p.hora} · ${esc(sede(p.sede).nombre)} · ${p.redes.map(esc).join(', ')} · ${esc(p.formato)} · ${nivel(p)}</div>
         <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:3px 0"><b>${esc(p.titulo)}</b>${badge(p)}</div>
         ${p.caption?`<div style="font-size:12.5px;white-space:pre-wrap">${esc(p.caption)}</div>`:'<div style="font-size:12.5px;color:var(--muted)">Sin caption todavía</div>'}
         ${p.pieza?`<div style="font-size:12px;margin-top:3px">Pieza: <a href="${esc(p.pieza)}" target="_blank" rel="noopener">${esc(p.pieza)}</a></div>`:''}
