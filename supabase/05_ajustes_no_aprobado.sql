@@ -12,12 +12,15 @@ alter table public.publicaciones add constraint publicaciones_estado_check
 alter table public.publicaciones drop constraint if exists publicaciones_nivel_check;
 
 -- 2) Redes por nombre: "Instagram + Facebook" pasa a ser dos redes separadas
+--    (la regla del flujo se pausa solo durante esta conversión)
+alter table public.publicaciones disable trigger validar_publicacion;
 update public.publicaciones p set redes = coalesce((
   select array_agg(distinct x order by x)
   from unnest(p.redes) as r,
        unnest(case r when 'igfb' then array['Instagram','Facebook']
                      when 'app'  then array['App Aspaen']
                      else array[r] end) as x), '{Instagram,Facebook}');
+alter table public.publicaciones enable trigger validar_publicacion;
 alter table public.publicaciones alter column redes set default '{Instagram,Facebook}';
 
 -- 3) Listas editables desde la herramienta (menú → Ajustes)
