@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Parrilla de contenido · Aspaen Cali</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6f5f2;--card:#fff;--ink:#1d1f23;--muted:#666b73;--line:#e4e2dc;--soft:#efede8;
+  --brand:#1f3a5f;--brand-2:#2e5a8a;
+  --s1:#d9822b;--s2:#c0528a;--s3:#2f7d5b;--s4:#3d6fb6;
+  --st-prog:#7a7f87;--st-rev:#b7791f;--st-aju:#c0392b;--st-apr:#2f7d5b;--st-pub:#1f3a5f;
+  --r:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand-2)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--brand)}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;letter-spacing:.02em}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:-2px}
+.grow{flex:1}
+.role{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.role select{border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;font-weight:600;color:var(--ink)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--soft)}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.main:hover{background:var(--brand-2)}
+.btn.ok{background:var(--st-apr);border-color:var(--st-apr);color:#fff}
+.btn.warn{background:#fff;border-color:var(--st-aju);color:var(--st-aju)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* toolbar */
+.bar{display:flex;align-items:center;gap:10px;padding:10px 20px;flex-wrap:wrap;border-top:1px solid var(--soft)}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav button{border:1px solid var(--line);background:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;line-height:1}
+.nav .btn{width:auto;height:32px;border-radius:999px;font-size:13px;padding:0 14px}
+.nav .lbl{font-weight:700;font-size:15px;min-width:190px;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip.on{color:var(--ink);border-color:var(--ink)}
+.fsel{border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;font-size:12.5px;font-weight:600}
+
+main{padding:16px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+@media(max-width:1100px){main{grid-template-columns:1fr}}
+
+/* month */
+.month{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mhead,.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mhead div{padding:8px 10px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+.mcell{min-height:118px;border-right:1px solid var(--soft);border-bottom:1px solid var(--soft);padding:6px;cursor:pointer;position:relative}
+.mcell:nth-child(7n){border-right:0}
+.mcell:hover{background:#fbfaf8}
+.mcell.out{background:#faf9f6}
+.mcell.out .dnum{color:#b9b6ae}
+.mcell.today .dnum{background:var(--brand);color:#fff}
+.dnum{font-weight:700;font-size:12.5px;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center}
+.mark{font-size:10.5px;font-weight:600;color:#8a5a00;background:#fff4dc;border-radius:6px;padding:1px 6px;margin:2px 0 3px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mitem{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 5px;border-radius:6px;margin-top:3px;background:var(--soft);white-space:nowrap;overflow:hidden;cursor:pointer;border-left:3px solid var(--c)}
+.mitem:hover{background:#e6e3dc}
+.mitem span{overflow:hidden;text-overflow:ellipsis}
+.st{width:8px;height:8px;border-radius:50%;flex:none}
+.more{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;padding-left:4px}
+
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto}
+.wcol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);min-height:420px;display:flex;flex-direction:column}
+.wcol.today{border-color:var(--brand)}
+.whead{padding:10px 12px;border-bottom:1px solid var(--soft);display:flex;justify-content:space-between;align-items:baseline}
+.whead b{font-size:20px}
+.whead span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.wbody{padding:8px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wadd{margin-top:auto;border:1px dashed var(--line);background:none;border-radius:10px;padding:6px;color:var(--muted);font-size:12px}
+.wadd:hover{border-color:var(--brand);color:var(--brand)}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:#fff;cursor:pointer;border-left:4px solid var(--c);transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 14px -6px rgba(0,0,0,.18)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);font-weight:600}
+.card h4{margin:4px 0 6px;font-size:13px;line-height:1.3}
+.card .foot{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.net{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--soft);color:var(--ink)}
+.badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;color:#fff;background:var(--sc)}
+.thumb{width:100%;aspect-ratio:4/3;border-radius:7px;background:var(--soft) center/cover no-repeat;margin-bottom:6px;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:600}
+
+/* list */
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.list table{width:100%;border-collapse:collapse}
+.list th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfaf8}
+.list td{padding:10px 12px;border-bottom:1px solid var(--soft);vertical-align:middle}
+.list tr:hover td{background:#fbfaf8;cursor:pointer}
+
+/* side */
+.side{display:flex;flex-direction:column;gap:12px;position:sticky;top:130px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.panel h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi{background:var(--soft);border-radius:10px;padding:8px 10px}
+.kpi b{font-size:20px;display:block}
+.kpi span{font-size:11.5px;color:var(--muted);font-weight:600}
+.bal{display:flex;flex-direction:column;gap:7px}
+.bal-row{display:grid;grid-template-columns:96px 1fr 26px;gap:8px;align-items:center;font-size:12px;font-weight:600}
+.bal-row .tr{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bal-row .tr i{display:block;height:100%;background:var(--c);border-radius:99px}
+.inbox-item{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--soft);cursor:pointer}
+.inbox-item:first-of-type{border-top:0}
+.inbox-item b{font-size:12.5px;display:block;line-height:1.3}
+.inbox-item small{color:var(--muted);font-size:11.5px}
+.legend{display:flex;flex-direction:column;gap:5px;font-size:12px}
+.legend div{display:flex;align-items:center;gap:7px}
+.empty{color:var(--muted);font-size:12.5px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,22,26,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
+.drawer.on{transform:none}
+.dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.dh h2{margin:0;font-size:17px;flex:1}
+.x{border:0;background:var(--soft);width:32px;height:32px;border-radius:50%;font-size:18px}
+.db{padding:18px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.df{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fbfaf8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+label.f input,label.f select,label.f textarea{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-weight:500;color:var(--ink);background:#fff;font-size:13.5px}
+label.f textarea{min-height:130px;resize:vertical}
+label.f input:disabled,label.f select:disabled,label.f textarea:disabled{background:#faf9f7;color:#444}
+.nets{display:flex;gap:6px;flex-wrap:wrap}
+.nets label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.nets label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.nets input{margin:0}
+.count{font-size:11.5px;color:var(--muted);text-align:right;font-weight:500}
+.count .bad{color:var(--st-aju);font-weight:700}
+.preview{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.preview .img{aspect-ratio:1/1;max-height:300px;width:100%;background:var(--soft) center/contain no-repeat;display:grid;place-items:center;color:var(--muted);font-weight:600;text-align:center;padding:20px}
+.preview .lk{padding:8px 10px;font-size:12.5px;display:flex;gap:8px;align-items:center;border-top:1px solid var(--line)}
+.preview .lk a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.flow span{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.flow span.on{background:var(--sc);color:#fff}
+.flow em{font-style:normal;color:#c2bfb7}
+.hist{display:flex;flex-direction:column;gap:8px}
+.hi{display:flex;gap:9px;font-size:12.5px}
+.av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--ac)}
+.hi .bub{background:var(--soft);border-radius:10px;padding:7px 10px;flex:1}
+.hi .bub small{color:var(--muted);display:block;font-size:11px}
+.hi.aj .bub{background:#fdecea}
+.note{font-size:12px;color:var(--muted);background:#fbfaf8;border:1px dashed var(--line);border-radius:9px;padding:8px 10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:13px;z-index:60;transition:transform .25s}
+.toast.on{transform:translateX(-50%)}
+.drop{background:#eef3fa!important;outline:2px dashed var(--brand-2);outline-offset:-3px}
+.idea{cursor:grab}
+@media print{
+  body.printing *{visibility:hidden}
+  body.printing #printArea,body.printing #printArea *{visibility:visible}
+  body.printing #printArea{position:absolute;left:0;top:0;width:100%;padding:10px}
+  body.printing .drawer{position:absolute;transform:none;box-shadow:none;width:100%}
+}
+
+/* ---------- Celular ---------- */
+.mdots{display:none}
+@media (max-width:760px){.hide-m{display:none}}
+.dayList{display:none}
+@media (max-width:760px){
+  body{font-size:15px}
+  .proto{font-size:11.5px;padding:5px 12px}
+  .top{position:static}
+  .top-in{padding:10px 12px;gap:8px}
+  .logo{font-size:15px}.logo i{width:28px;height:28px}
+  .top-in .grow{display:none}
+  .role{order:3;width:100%;justify-content:space-between}
+  .role select{flex:1}
+  .top-in>.btn{flex:1;justify-content:center;padding:9px 10px}
+  .bar{padding:8px 12px;gap:8px;position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+  .bar>.grow{display:none}
+  .seg{width:100%}.seg button{flex:1;padding:8px}
+  .nav{width:100%;justify-content:space-between}
+  .nav .lbl{min-width:0;flex:1;font-size:14.5px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .fsel{flex:1;min-width:0;font-size:13px}
+  main{padding:10px 10px 40px;gap:10px}
+  .side{position:static}
+  /* mes: puntos + lista del día */
+  .mhead div{padding:6px 0;text-align:center;font-size:10.5px}
+  .mcell{min-height:52px;padding:4px 2px;text-align:center}
+  .mcell .mitem,.mcell .more,.mcell .mark{display:none}
+  .mcell.sel{background:#eef3fa}
+  .mcell.sel .dnum{outline:2px solid var(--brand);outline-offset:1px}
+  .dnum{width:26px;height:26px;font-size:13px}
+  .mdots{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;margin-top:3px}
+  .mdots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+  .mdots b{width:6px;height:6px;border-radius:2px;background:#e0a92e}
+  .dayList{display:block;margin-top:10px}
+  .dayList h3{font-size:15px;margin:6px 2px 8px}
+  .dayList .card{margin-bottom:8px}
+  /* semana: lista vertical */
+  .week{display:flex;flex-direction:column;gap:10px;overflow:visible}
+  .wcol{min-height:0}
+  .wcol .wbody{gap:8px}
+  .whead{position:static}
+  .thumb{aspect-ratio:16/7}
+  .thumb:not([style]){display:none}
+  .df .note{flex:1 1 100%!important;order:-1;text-align:center}
+  .wadd{margin-top:0}
+  /* lista: tarjetas */
+  .list table,.list thead,.list tbody,.list tr,.list td{display:block}
+  .list thead{display:none}
+  .list tr{padding:10px 12px;border-bottom:1px solid var(--soft)}
+  .list td{padding:2px 0;border:0}
+  /* ficha */
+  .drawer{width:100%}
+  .dh{padding:12px 14px}
+  .db{padding:14px;gap:12px}
+  .df{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .df .btn{flex:1 1 auto;justify-content:center;padding:10px 12px}
+  .df .btn[style*="margin-left:auto"]{margin-left:0!important}
+  .row,.row3{grid-template-columns:1fr}
+  label.f input,label.f select,label.f textarea{font-size:16px;padding:10px 12px}
+  label.f textarea{min-height:160px}
+  .nets label{padding:8px 12px}
+  #e_com{font-size:16px}
+  .toast{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+
+.proto{background:#fff4dc;color:#7a5200;font-size:12.5px;padding:7px 20px;text-align:center;font-weight:600}
+</style><style>
+/* ---------- Ingreso y estados de la app ---------- */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)}
+.gate .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px 28px;width:min(400px,100%);box-shadow:0 20px 50px -30px rgba(31,58,95,.35)}
+.gate .logo{margin-bottom:22px}
+.gate h1{font-size:21px;margin:0 0 6px}
+.gate p{color:var(--muted);margin:0 0 20px;font-size:14px}
+.gate form{display:flex;flex-direction:column;gap:12px}
+.gate .btn{justify-content:center;padding:11px}
+.gate .err{color:var(--st-aju);font-size:13px;font-weight:600;min-height:18px}
+.gate .link{background:none;border:0;color:var(--brand-2);font-weight:600;font-size:13px;padding:4px;align-self:center}
+.me{display:flex;align-items:center;gap:8px;font-size:13px}
+.me .av{width:30px;height:30px;font-size:11.5px}
+.me b{display:block;font-size:13px;line-height:1.2}
+.me small{color:var(--muted);font-size:11.5px}
+.menu{position:relative}
+.menu-pop{position:absolute;right:0;top:40px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.25);padding:6px;min-width:190px;display:none;z-index:45}
+.menu-pop.on{display:block}
+.menu-pop button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font-weight:600;font-size:13px}
+.menu-pop button:hover{background:var(--soft)}
+.loading{display:grid;place-items:center;min-height:50vh;color:var(--muted);font-weight:600}
+.sync{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--st-apr)}
+.sync.off i{background:var(--st-aju)}
+.busy{opacity:.6;pointer-events:none}
+@media (max-width:760px){.me>div{display:none}.sync{display:none}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div id="app"><div class="loading">Cargando…</div></div>
+<div class="scrim" id="scrim" onclick="closeD()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================================
+// Configuración: Supabase → Project Settings → API
+//   SUPABASE_URL: Project URL
+//   SUPABASE_KEY: clave pública (anon / publishable). NUNCA la secret / service_role.
+// =============================================================
+const SUPABASE_URL='https://ltieqfvvnhbjirrysafj.supabase.co';
+const SUPABASE_KEY='sb_publishable_Iknig_jZTxo_nQknnnrqcA_cmr7Jj7j';
+
+const SEDES=[
+  {id:'tay',nombre:'Tayana',tipo:'Preescolar',c:'var(--s1)'},
+  {id:'ent',nombre:'Entrevalles',tipo:'Preescolar',c:'var(--s2)'},
+  {id:'jua',nombre:'Juanambú',tipo:'Colegio',c:'var(--s3)'},
+  {id:'tac',nombre:'Tacurí',tipo:'Colegio',c:'var(--s4)'},
+  {id:'gen',nombre:'General',c:'var(--brand)',general:true},
+];
+// Instagram y Facebook están conectados: se publica una vez y sale en ambas
+const REDES={igfb:{n:'Instagram + Facebook',s:'IG·FB',max:2200},app:{n:'App Aspaen (noticia)',s:'APP',max:5000}};
+const NIVELES=['Estratégica','Táctica','Operativa'];
+const FORMATOS=['Post','Carrusel','Reel','Historia','Video','Noticia'];
+const PILARES=['Vida escolar','Académico','Formación en virtudes','Eventos','Admisiones','Familias','Fechas especiales','Institucional'];
+const ESTADOS=[
+  {id:'prog',n:'Programado',c:'var(--st-prog)',d:'Idea planeada en la parrilla'},
+  {id:'rev',n:'En revisión',c:'var(--st-rev)',d:'Pieza lista, pendiente de aprobación'},
+  {id:'aju',n:'En ajuste',c:'var(--st-aju)',d:'Dirección general solicitó cambios'},
+  {id:'apr',n:'Aprobado',c:'var(--st-apr)',d:'Listo para publicar'},
+  {id:'pub',n:'Publicado',c:'var(--st-pub)',d:'Ya está en la red'},
+];
+const ROLES={
+  direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true},
+  com:{n:'Comunicadora',c:'#8a5bb8',aprobar:false,publicar:true,fechas:true},
+  cm:{n:'Community manager',c:'#d9822b',aprobar:false,publicar:true,fechas:false},
+  prac:{n:'Practicante',c:'#2f7d5b',aprobar:false,publicar:false,fechas:false},
+};
+const sede=id=>SEDES.find(s=>s.id===id)||SEDES[0];
+const est=id=>ESTADOS.find(e=>e.id===id)||ESTADOS[0];
+const nivel=p=>p.nivel||'Operativa';
+
+// ---------- Fechas ----------
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>{const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x};
+const TODAY=iso(new Date());
+const DIAS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const fmtLong=s=>parse(s).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'});
+const fmtShort=s=>parse(s).toLocaleDateString('es-CO',{day:'numeric',month:'short'});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+// ---------- Estado ----------
+let sb=null,me=null,perfiles=[],posts=[],fechas=[];
+let view=matchMedia('(max-width:760px)').matches?'semana':'mes',cursor=new Date(),selDay=TODAY,openId=null,draft=null;
+const sedeOn=new Set(SEDES.map(s=>s.id));
+let selNet='',selSt='',selNiv='';
+const isMobile=()=>matchMedia('(max-width:760px)').matches;
+const R=()=>ROLES[me.rol];
+const perfil=id=>perfiles.find(p=>p.id===id);
+
+// =============================================================
+// Arranque, ingreso y sesión
+// =============================================================
+async function start(){
+  if(SUPABASE_URL.startsWith('PEGAR')||!window.supabase){
+    document.getElementById('app').innerHTML=gateHTML('Falta configurar','La herramienta aún no está conectada a la base de datos. Pega la URL y la clave pública de Supabase al inicio del archivo.','');return;
+  }
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')showNewPassword()});
+  const {data}=await sb.auth.getSession();
+  if(data.session)await enter();else showLogin();
+}
+function gateHTML(title,text,inner){
+  return`<div class="gate"><div class="box"><div class="logo"><i>AC</i><div>Parrilla de contenido<small>Aspaen Cali</small></div></div><h1>${title}</h1><p>${text}</p>${inner}</div></div>`;
+}
+function showLogin(msg=''){
+  document.getElementById('app').innerHTML=gateHTML('Inicia sesión','Ingresa con el correo y la contraseña que te asignaron.',`
+    <form onsubmit="login(event)">
+      <label class="f">Correo electrónico<input id="lg_email" type="email" autocomplete="username" required></label>
+      <label class="f">Contraseña<input id="lg_pass" type="password" autocomplete="current-password" required></label>
+      <div class="err" id="lg_err">${esc(msg)}</div>
+      <button class="btn main" id="lg_btn">Ingresar</button>
+      <button type="button" class="link" onclick="forgot()">¿Olvidaste tu contraseña?</button>
+    </form>`);
+}
+async function login(e){
+  e.preventDefault();const b=document.getElementById('lg_btn');b.disabled=true;b.textContent='Ingresando…';
+  const {error}=await sb.auth.signInWithPassword({email:document.getElementById('lg_email').value.trim(),password:document.getElementById('lg_pass').value});
+  if(error){b.disabled=false;b.textContent='Ingresar';document.getElementById('lg_err').textContent=/invalid/i.test(error.message)?'Correo o contraseña incorrectos.':'No fue posible iniciar sesión. Intenta de nuevo.';return}
+  await enter();
+}
+async function forgot(){
+  const email=(document.getElementById('lg_email').value||'').trim();
+  if(!email){document.getElementById('lg_err').textContent='Escribe tu correo electrónico y vuelve a hacer clic en "¿Olvidaste tu contraseña?".';return}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  document.getElementById('lg_err').textContent=error?'No fue posible enviar el correo. Intenta más tarde.':'Te enviamos un correo con un enlace para crear una nueva contraseña.';
+}
+function showNewPassword(){
+  document.getElementById('app').innerHTML=gateHTML('Crea una nueva contraseña','Usa al menos 8 caracteres.',`
+    <form onsubmit="setPassword(event)">
+      <label class="f">Nueva contraseña<input id="np_pass" type="password" minlength="8" autocomplete="new-password" required></label>
+      <div class="err" id="np_err"></div>
+      <button class="btn main">Guardar contraseña</button>
+    </form>`);
+}
+async function setPassword(e){
+  e.preventDefault();
+  const {error}=await sb.auth.updateUser({password:document.getElementById('np_pass').value});
+  if(error){document.getElementById('np_err').textContent='No fue posible guardar la contraseña. Intenta de nuevo.';return}
+  toast('Contraseña actualizada');history.replaceState(null,'',location.pathname);await enter();
+}
+async function changePassword(){
+  toggleMenu(false);
+  const p=prompt('Escribe tu nueva contraseña (mínimo 8 caracteres):');if(p===null)return;
+  if(p.length<8){toast('La contraseña debe tener al menos 8 caracteres');return}
+  const {error}=await sb.auth.updateUser({password:p});
+  toast(error?'No fue posible cambiar la contraseña':'Contraseña actualizada');
+}
+async function logout(){await sb.auth.signOut();me=null;closeD(true);showLogin()}
+
+async function enter(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){showLogin();return}
+  const {data,error}=await sb.from('perfiles').select('*').eq('id',user.id).maybeSingle();
+  if(error||!data||!data.activo){
+    document.getElementById('app').innerHTML=gateHTML('Sin acceso','Tu usuario existe, pero todavía no tiene un perfil activo en la parrilla. Pide al administrador que te asigne un rol.',`<button class="btn" onclick="logout()">Cerrar sesión</button>`);return;
+  }
+  me=data;
+  document.getElementById('app').innerHTML=shellHTML();
+  buildFilters();
+  await loadAll();
+  subscribe();
+}
+
+// =============================================================
+// Datos
+// =============================================================
+async function fetchAll(table,order){
+  const out=[];const step=1000;
+  for(let from=0;;from+=step){
+    let q=sb.from(table).select('*').range(from,from+step-1);
+    if(order)q=q.order(order);
+    const {data,error}=await q;if(error)throw error;
+    out.push(...data);if(data.length<step)break;
+  }
+  return out;
+}
+async function loadAll(){
+  try{
+    const [pf,pb,hs,fs]=await Promise.all([fetchAll('perfiles'),fetchAll('publicaciones'),fetchAll('historial','created_at'),fetchAll('fechas_escolares')]);
+    perfiles=pf;fechas=fs;
+    const byPub={};hs.forEach(h=>{(byPub[h.pub_id]=byPub[h.pub_id]||[]).push(h)});
+    posts=pb.map(r=>({id:r.id,fecha:r.fecha||'',hora:(r.hora||'12:00').slice(0,5),sede:r.sede,redes:r.redes||['igfb'],formato:r.formato,pilar:r.pilar,nivel:r.nivel,titulo:r.titulo,estado:r.estado,resp:r.resp,caption:r.caption||'',hashtags:r.hashtags||'',pieza:r.pieza||'',linkPub:r.link_pub||'',creado_por:r.creado_por,hist:byPub[r.id]||[]}));
+    setSync(true);render();
+  }catch(err){console.error(err);setSync(false);toast('No fue posible cargar la parrilla. Revisa tu conexión.')}
+}
+let reloadT;
+function subscribe(){
+  sb.channel('parrilla').on('postgres_changes',{event:'*',schema:'public'},()=>{clearTimeout(reloadT);reloadT=setTimeout(loadAll,500)})
+    .subscribe(st=>setSync(st==='SUBSCRIBED'));
+}
+function setSync(ok){const el=document.getElementById('sync');if(!el)return;el.classList.toggle('off',!ok);el.lastChild.textContent=ok?' Sincronizado':' Sin conexión'}
+const errMsg=e=>{const m=(e&&e.message)||'';return /permission|policy|row-level/i.test(m)?'Tu perfil no tiene permiso para hacer esto':(m.length<140&&/[áéíóú]|Solo|No tienes|Esta /.test(m)?m:'No fue posible guardar. Intenta de nuevo.')};
+const toRow=p=>({fecha:p.fecha||null,hora:p.hora,sede:p.sede,redes:p.redes,formato:p.formato,pilar:p.pilar,nivel:nivel(p),titulo:p.titulo,estado:p.estado,resp:p.resp||null,caption:p.caption,hashtags:p.hashtags,pieza:p.pieza,link_pub:p.linkPub});
+async function addHist(pubId,texto,ajuste=false){const {error}=await sb.from('historial').insert({pub_id:pubId,texto,ajuste,autor:me.id});if(error)throw error}
+
+// =============================================================
+// Interfaz principal
+// =============================================================
+function shellHTML(){
+  const r=R();
+  return`<header class="top">
+  <div class="top-in">
+    <div class="logo"><i>AC</i><div>Parrilla de contenido<small>Aspaen Cali · 4 sedes</small></div></div>
+    <div class="grow"></div>
+    <span class="sync" id="sync"><i></i> Conectando…</span>
+    ${me.rol!=='direccion'?`<button class="btn" onclick="openExport()">Resumen <span class="hide-m">semanal</span></button>`:''}
+    <button class="btn main" onclick="openNew()">+ Nueva publicación</button>
+    <div class="menu"><button class="btn me" onclick="toggleMenu()" aria-label="Mi cuenta" style="padding:4px 10px 4px 4px"><span class="av" style="--ac:${r.c}">${esc(ini(me.nombre))}</span><div><b>${esc(me.nombre)}</b><small>${r.n}</small></div></button>
+      <div class="menu-pop" id="menuPop"><button onclick="changePassword()">Cambiar contraseña</button><button onclick="logout()">Cerrar sesión</button></div></div>
+  </div>
+  <div class="bar">
+    <div class="seg" id="views">
+      <button data-v="mes" class="${view==='mes'?'on':''}">Mes</button>
+      <button data-v="semana" class="${view==='semana'?'on':''}">Semana</button>
+      <button data-v="lista" class="${view==='lista'?'on':''}">Lista</button>
+    </div>
+    <div class="nav"><button onclick="move(-1)" aria-label="Anterior">‹</button><div class="lbl" id="lbl"></div><button onclick="move(1)" aria-label="Siguiente">›</button><button class="btn" style="margin-left:4px" onclick="goToday()">Hoy</button></div>
+    <div class="grow"></div>
+    <div class="chips" id="sedeChips"></div>
+    <select class="fsel" id="fNet" onchange="readFilters();render()"></select>
+    <select class="fsel" id="fSt" onchange="readFilters();render()"></select>
+    <select class="fsel" id="fNiv" onchange="readFilters();render()"></select>
+  </div>
+</header>
+<main>
+  <section id="view"></section>
+  <aside class="side">
+    <div class="panel"><h3 id="kTitle">Este mes</h3><div class="kpis" id="kpis"></div></div>
+    <div class="panel"><h3 id="inboxTitle">En revisión</h3><div id="inbox"></div></div>
+    <div class="panel"><h3 style="display:flex;justify-content:space-between;align-items:center">Banco de ideas <button class="btn" style="padding:3px 10px" onclick="openNew('')">+ Idea</button></h3><p class="empty" style="margin:-4px 0 8px;font-size:11.5px">Arrastra una idea a un día del calendario, o ábrela y asígnale una fecha.</p><div id="ideas"></div></div>
+    <div class="panel"><h3>Balance por sede</h3><div class="bal" id="bal"></div></div>
+    <div class="panel"><h3 style="display:flex;justify-content:space-between;align-items:center">Calendario escolar <button class="btn" style="padding:3px 10px" onclick="openFechas()">${r.fechas?'Editar':'Ver'}</button></h3><div id="fechasList"></div></div>
+    <div class="panel"><h3>Estados</h3><div class="legend" id="legend"></div></div>
+  </aside>
+</main>`;
+}
+function toggleMenu(force){const m=document.getElementById('menuPop');if(m)m.classList.toggle('on',force);}
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))toggleMenu(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('#views button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x===b));render()});
+
+function move(n){if(view==='semana')cursor=addD(cursor,7*n);else{cursor=new Date(cursor.getFullYear(),cursor.getMonth()+n,1);const t=new Date();selDay=(cursor.getMonth()===t.getMonth()&&cursor.getFullYear()===t.getFullYear())?TODAY:iso(cursor)}render()}
+function goToday(){cursor=new Date();selDay=TODAY;render()}
+
+function buildFilters(){
+  document.getElementById('sedeChips').innerHTML=`<button class="chip" onclick="soloGrupo('Preescolar')">Preescolares</button><button class="chip" onclick="soloGrupo('Colegio')">Colegios</button><button class="chip" onclick="soloGrupo('')">Todas</button><span style="width:1px;background:var(--line);margin:0 2px"></span>`+SEDES.map(s=>`<button class="chip ${sedeOn.has(s.id)?'on':''}" title="${s.tipo||'Las 4 sedes'}" onclick="toggleSede('${s.id}')"><span class="dot" style="background:${s.c}"></span>${s.nombre}</button>`).join('');
+  document.getElementById('fNet').innerHTML='<option value="">Redes</option>'+Object.entries(REDES).map(([k,r])=>`<option value="${k}">${r.n}</option>`).join('');
+  document.getElementById('fSt').innerHTML='<option value="">Estados</option>'+ESTADOS.map(e=>`<option value="${e.id}">${e.n}</option>`).join('');
+  document.getElementById('fNiv').innerHTML='<option value="">Categorías</option>'+NIVELES.map(n=>`<option>${n}</option>`).join('');
+  document.getElementById('fNet').value=selNet;document.getElementById('fSt').value=selSt;document.getElementById('fNiv').value=selNiv;
+}
+function readFilters(){selNet=document.getElementById('fNet').value;selSt=document.getElementById('fSt').value;selNiv=document.getElementById('fNiv').value}
+function soloGrupo(t){sedeOn.clear();SEDES.forEach(s=>{if(!t||s.tipo===t||s.general)sedeOn.add(s.id)});buildFilters();render()}
+function toggleSede(id){if(sedeOn.has(id)&&sedeOn.size>1)sedeOn.delete(id);else sedeOn.add(id);buildFilters();render()}
+const visible=p=>sedeOn.has(p.sede)&&(!selNet||p.redes.includes(selNet))&&(!selSt||p.estado===selSt)&&(!selNiv||nivel(p)===selNiv);
+const marcas=k=>fechas.filter(f=>f.fecha===k&&(f.sede==='gen'||sedeOn.has(f.sede)));
+const netTags=p=>p.redes.map(r=>`<span class="net">${REDES[r]?REDES[r].s:r}</span>`).join('');
+const badge=p=>{const e=est(p.estado);return`<span class="badge" style="--sc:${e.c}">${e.n}</span>`};
+const isImg=v=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(v);
+
+// ---------- Vistas ----------
+function render(){
+  if(!me||!document.getElementById('view'))return;
+  const v=document.getElementById('view');
+  if(view==='mes')v.innerHTML=renderMonth();
+  else if(view==='semana')v.innerHTML=renderWeek();
+  else v.innerHTML=renderList();
+  renderSide();
+}
+function cardHTML(p){return`<div class="card" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="openPost('${p.id}')">
+  ${thumbFor(p)}
+  <div class="meta"><span>${p.hora} · ${esc(sede(p.sede).nombre)}</span></div>
+  <h4>${esc(p.titulo)}</h4>
+  <div class="foot">${badge(p)}<span class="net" style="background:#fff;border:1px solid var(--line)">${esc(p.formato)}</span>${netTags(p)}<span class="net" style="background:#fff;color:var(--muted)">${nivel(p).slice(0,3)}.</span></div>
+</div>`}
+function thumbFor(p){
+  if(isImg(p.pieza))return`<div class="thumb" style="background-image:url('${esc(p.pieza)}')"></div>`;
+  if(p.pieza)return`<div class="thumb">${/canva/.test(p.pieza)?'Diseño en Canva':/drive|docs\.google/.test(p.pieza)?'Archivo en Drive':'Pieza enlazada'}</div>`;
+  return'';
+}
+const markHTML=f=>`<span class="mark" title="${esc(f.nombre)}">★ ${esc(f.nombre)}${f.sede!=='gen'?' · '+esc(sede(f.sede).nombre):''}</span>`;
+function renderMonth(){
+  const y=cursor.getFullYear(),m=cursor.getMonth();
+  document.getElementById('lbl').textContent=cap(new Date(y,m,1).toLocaleDateString('es-CO',{month:'long',year:'numeric'}));
+  const start=monday(new Date(y,m,1)),end=addD(monday(new Date(y,m+1,0)),6);
+  let cells='';
+  for(let d=start;d<=end;d=addD(d,1)){
+    const k=iso(d);
+    const items=posts.filter(p=>p.fecha===k&&visible(p)).sort((a,b)=>a.hora.localeCompare(b.hora));
+    cells+=`<div class="mcell ${d.getMonth()!==m?'out':''} ${k===TODAY?'today':''} ${k===selDay?'sel':''}" onclick="dayClick('${k}')" ondragover="dragOver(event)" ondragleave="this.classList.remove('drop')" ondrop="dropOn(event,'${k}')">
+      <span class="dnum">${d.getDate()}</span>
+      ${marcas(k).map(markHTML).join('')}
+      ${items.slice(0,3).map(p=>`<div class="mitem" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="event.stopPropagation();openPost('${p.id}')" title="${esc(sede(p.sede).nombre+' · '+p.titulo)}"><i class="st" style="background:${est(p.estado).c}"></i><span>${esc(p.titulo)}</span></div>`).join('')}
+      ${items.length>3?`<div class="more">+${items.length-3} más</div>`:''}
+      <div class="mdots">${marcas(k).length?'<b></b>':''}${items.slice(0,4).map(p=>`<i style="--c:${sede(p.sede).c}"></i>`).join('')}</div>
+    </div>`;
+  }
+  const dl=posts.filter(p=>p.fecha===selDay&&visible(p)).sort((a,b)=>a.hora.localeCompare(b.hora));
+  const day=`<div class="dayList"><h3>${cap(fmtLong(selDay))}</h3>${marcas(selDay).map(f=>markHTML(f).replace('class="mark"','class="mark" style="display:inline-block;margin-bottom:8px"')).join(' ')}${dl.length?dl.map(cardHTML).join(''):'<p class="empty">No hay publicaciones este día.</p>'}<button class="wadd" style="width:100%;padding:10px" onclick="openNew('${selDay}')">+ Agregar publicación este día</button></div>`;
+  return`<div class="month"><div class="mhead">${DIAS.map(d=>`<div>${d}</div>`).join('')}</div><div class="mgrid">${cells}</div></div>${day}`;
+}
+function dayClick(k){if(isMobile()){selDay=k;render();return}cursor=parse(k);view='semana';document.querySelectorAll('#views button').forEach(x=>x.classList.toggle('on',x.dataset.v==='semana'));render()}
+function renderWeek(){
+  const s=monday(cursor),e=addD(s,6);
+  document.getElementById('lbl').textContent=`${s.getDate()} ${s.toLocaleDateString('es-CO',{month:'short'})} – ${e.getDate()} ${e.toLocaleDateString('es-CO',{month:'short',year:'numeric'})}`;
+  let cols='';
+  for(let i=0;i<7;i++){
+    const d=addD(s,i),k=iso(d);
+    const items=posts.filter(p=>p.fecha===k&&visible(p)).sort((a,b)=>a.hora.localeCompare(b.hora));
+    cols+=`<div class="wcol ${k===TODAY?'today':''}" ondragover="dragOver(event)" ondragleave="this.classList.remove('drop')" ondrop="dropOn(event,'${k}')"><div class="whead"><span>${DIAS[i]}</span><b>${d.getDate()}</b></div><div class="wbody">
+      ${marcas(k).map(markHTML).join('')}
+      ${items.map(cardHTML).join('')}
+      ${!items.length?'<p class="empty" style="margin:0;padding:2px 4px">Sin publicaciones</p>':''}
+      <button class="wadd" onclick="openNew('${k}')">+ Agregar</button>
+    </div></div>`;
+  }
+  return`<div class="week">${cols}</div>`;
+}
+function renderList(){
+  const y=cursor.getFullYear(),m=cursor.getMonth();
+  document.getElementById('lbl').textContent=cap(new Date(y,m,1).toLocaleDateString('es-CO',{month:'long',year:'numeric'}));
+  const items=posts.filter(p=>{if(!p.fecha)return false;const d=parse(p.fecha);return d.getFullYear()===y&&d.getMonth()===m&&visible(p)}).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora));
+  if(!items.length)return`<div class="list"><p class="empty" style="padding:20px">No hay publicaciones con estos filtros.</p></div>`;
+  return`<div class="list"><table><thead><tr><th>Fecha</th><th>Sede</th><th>Publicación</th><th>Redes</th><th>Formato</th><th>Categoría</th><th>Responsable</th><th>Estado</th></tr></thead><tbody>
+    ${items.map(p=>`<tr onclick="openPost('${p.id}')"><td>${parse(p.fecha).toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'})} · ${p.hora}</td><td><span class="chip" style="border:0;padding:0;background:none"><span class="dot" style="background:${sede(p.sede).c}"></span>${esc(sede(p.sede).nombre)}</span></td><td><b>${esc(p.titulo)}</b><br><small style="color:var(--muted)">${esc(p.pilar)}</small></td><td>${netTags(p)}</td><td>${esc(p.formato)}</td><td>${nivel(p)}</td><td>${esc((perfil(p.resp)||{}).nombre||'—')}</td><td>${badge(p)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+function renderSide(){
+  let from,to,label;
+  if(view==='semana'){from=iso(monday(cursor));to=iso(addD(monday(cursor),6));label='Esta semana'}
+  else{const y=cursor.getFullYear(),m=cursor.getMonth();from=iso(new Date(y,m,1));to=iso(new Date(y,m+1,0));label='Este mes'}
+  const inR=posts.filter(p=>p.fecha&&p.fecha>=from&&p.fecha<=to&&sedeOn.has(p.sede));
+  document.getElementById('kTitle').textContent=label;
+  const c=id=>inR.filter(p=>p.estado===id).length;
+  document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${inR.length}</b><span>Publicaciones</span></div><div class="kpi"><b>${c('rev')}</b><span>Por aprobar</span></div><div class="kpi"><b>${c('aju')}</b><span>En ajuste</span></div><div class="kpi"><b>${c('pub')}</b><span>Publicadas</span></div>`;
+  const dir=me.rol==='direccion';
+  const list=posts.filter(p=>(dir?p.estado==='rev':(p.estado==='rev'||p.estado==='aju'))&&sedeOn.has(p.sede)).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9'));
+  document.getElementById('inboxTitle').textContent=dir?'Pendientes de tu aprobación':'En revisión y ajuste';
+  document.getElementById('inbox').innerHTML=list.length?list.map(p=>`<div class="inbox-item" onclick="openPost('${p.id}')"><i class="st" style="background:${est(p.estado).c};margin-top:5px"></i><div><b>${esc(p.titulo)}</b><small>${esc(sede(p.sede).nombre)}${p.fecha?' · '+fmtShort(p.fecha):''} · ${est(p.estado).n}</small></div></div>`).join(''):'<p class="empty">No hay publicaciones pendientes.</p>';
+  const ideas=posts.filter(p=>!p.fecha&&sedeOn.has(p.sede));
+  document.getElementById('ideas').innerHTML=ideas.length?ideas.map(p=>`<div class="inbox-item idea" draggable="true" ondragstart="dragStart(event,'${p.id}')" onclick="openPost('${p.id}')"><i class="st" style="background:${sede(p.sede).c};margin-top:5px"></i><div><b>${esc(p.titulo)}</b><small>${esc(sede(p.sede).nombre)} · ${esc(p.formato)} · ${nivel(p)}</small></div></div>`).join(''):'<p class="empty">No hay ideas guardadas.</p>';
+  const max=Math.max(1,...SEDES.map(s=>inR.filter(p=>p.sede===s.id).length));
+  document.getElementById('bal').innerHTML=SEDES.map(s=>{const n=inR.filter(p=>p.sede===s.id).length;return`<div class="bal-row"><span>${esc(s.nombre)}${s.tipo?`<small style="display:block;color:var(--muted);font-weight:500;font-size:10.5px;margin-top:-2px">${s.tipo}</small>`:''}</span><div class="tr"><i style="width:${n/max*100}%;--c:${s.c}"></i></div><span>${n}</span></div>`}).join('');
+  const prox=fechas.filter(f=>f.fecha>=from&&f.fecha<=to).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  document.getElementById('fechasList').innerHTML=prox.length?prox.map(f=>`<div style="display:flex;gap:8px;font-size:12.5px;padding:3px 0"><b style="min-width:46px">${fmtShort(f.fecha)}</b><span>${esc(f.nombre)}<span style="color:var(--muted)">${f.sede!=='gen'?' · '+esc(sede(f.sede).nombre):''}</span></span></div>`).join(''):'<p class="empty">Sin fechas en este periodo.</p>';
+  document.getElementById('legend').innerHTML=ESTADOS.map(e=>`<div><i class="st" style="background:${e.c}"></i><b>${e.n}</b><span style="color:var(--muted)">· ${e.d}</span></div>`).join('');
+}
+
+// =============================================================
+// Ficha de la publicación
+// =============================================================
+const canEdit=p=>p.estado==='pub'||p.estado==='apr'?me.rol==='direccion':true;
+const canDelete=p=>me.rol==='direccion'||(p.creado_por===me.id&&p.estado!=='pub');
+function openNew(fecha){
+  draft={id:'nuevo',fecha:fecha===''?'':(fecha||iso(cursor<new Date()?new Date():cursor)),hora:'12:00',sede:[...sedeOn].find(x=>x!=='gen')||'tay',redes:['igfb'],formato:'Post',pilar:PILARES[0],nivel:'Operativa',titulo:'',estado:'prog',resp:me.id,caption:'',pieza:'',linkPub:'',hashtags:'#AspaenCali',creado_por:me.id,hist:[]};
+  openPost('nuevo');
+}
+const getPost=id=>id==='nuevo'?draft:posts.find(x=>x.id===id);
+function openPost(id){
+  const p=getPost(id);if(!p)return;openId=id;
+  const edit=canEdit(p),dis=edit?'':'disabled';
+  const flow=['prog','rev','apr','pub'].map(s=>`<span class="${p.estado===s||(s==='rev'&&p.estado==='aju')?'on':''}" style="--sc:${(p.estado==='aju'&&s==='rev')?'var(--st-aju)':est(s).c}">${s==='rev'&&p.estado==='aju'?'En ajuste':est(s).n}</span>`).join('<em>→</em>');
+  const team=perfiles.filter(x=>x.activo||x.id===p.resp);
+  const d=document.getElementById('drawer');
+  d.innerHTML=`
+  <div class="dh"><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${sede(p.sede).c}"></span><h2>${esc(p.titulo||'Nueva publicación')}</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
+  <div class="db">
+    ${id!=='nuevo'?`<div class="flow">${flow}</div>`:''}
+    <label class="f">Título interno<input id="e_titulo" value="${esc(p.titulo)}" placeholder="Ej. Novena de Navidad" ${dis}></label>
+    <div class="row3">
+      <label class="f">Fecha <span style="font-weight:500">(vacía = banco de ideas)</span><input type="date" id="e_fecha" value="${p.fecha}" ${dis}></label>
+      <label class="f">Hora<input type="time" id="e_hora" value="${p.hora}" ${dis}></label>
+      <label class="f">Sede<select id="e_sede" ${dis}>${SEDES.map(s=>`<option value="${s.id}" ${s.id===p.sede?'selected':''}>${s.nombre}${s.tipo?' · '+s.tipo:' · las 4 sedes'}</option>`).join('')}</select></label>
+    </div>
+    <div class="row3">
+      <label class="f">Formato<select id="e_formato" ${dis}>${FORMATOS.map(f=>`<option ${f===p.formato?'selected':''}>${f}</option>`).join('')}</select></label>
+      <label class="f">Pilar<select id="e_pilar" ${dis}>${PILARES.map(f=>`<option ${f===p.pilar?'selected':''}>${f}</option>`).join('')}</select></label>
+      <label class="f">Categoría<select id="e_nivel" ${dis}>${NIVELES.map(f=>`<option ${f===nivel(p)?'selected':''}>${f}</option>`).join('')}</select></label>
+    </div>
+    <div class="row">
+      <label class="f">Responsable<select id="e_resp" ${dis}><option value="">Sin asignar</option>${team.map(x=>`<option value="${x.id}" ${x.id===p.resp?'selected':''}>${esc(x.nombre)} · ${ROLES[x.rol].n}</option>`).join('')}</select></label>
+    </div>
+    <div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px">Dónde se publica</div>
+      <div class="nets" id="e_redes">${Object.entries(REDES).map(([k,r])=>`<label><input type="checkbox" value="${k}" ${p.redes.includes(k)?'checked':''} ${dis} onchange="countCap()">${r.n}</label>`).join('')}</div></div>
+    <label class="f">Caption<textarea id="e_caption" placeholder="Texto de la publicación…" oninput="countCap()" ${dis}>${esc(p.caption)}</textarea></label>
+    <div class="count" id="capCount"></div>
+    <label class="f">Hashtags<input id="e_hashtags" value="${esc(p.hashtags)}" ${dis}></label>
+    <label class="f">Pieza terminada (link de Drive, Canva o imagen)<input id="e_pieza" value="${esc(p.pieza)}" placeholder="https://drive.google.com/…" oninput="prevPieza()" ${dis}></label>
+    <div class="preview" id="pv"></div>
+    ${p.estado==='pub'||p.estado==='apr'?`<label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(R().publicar||me.rol==='direccion')?'':'disabled'}></label>`:''}
+    ${id!=='nuevo'?`<div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">Historial y comentarios</div>
+      <div class="hist">${p.hist.map(h=>{const a=perfil(h.autor)||{nombre:'Usuario',rol:'prac'};return`<div class="hi ${h.ajuste?'aj':''}"><span class="av" style="--ac:${ROLES[a.rol].c}">${esc(ini(a.nombre))}</span><div class="bub">${esc(h.texto)}<small>${esc(a.nombre)} · ${new Date(h.created_at).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}, ${new Date(h.created_at).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</small></div></div>`}).join('')||'<p class="empty">Sin movimientos todavía.</p>'}</div>
+      <div style="display:flex;gap:6px;margin-top:8px"><input id="e_com" placeholder="Escribe un comentario…" style="flex:1;border:1px solid var(--line);border-radius:999px;padding:7px 12px" onkeydown="if(event.key==='Enter')comment()"><button class="btn" onclick="comment()">Enviar</button></div>
+    </div>`:''}
+    ${!edit?`<p class="note">${p.estado==='apr'?'Publicación aprobada: solo Dirección general puede modificarla. Si se requiere un cambio, solicita que la devuelva a ajuste.':'Publicación ya publicada: solo Dirección general puede modificarla.'}</p>`:''}
+  </div>
+  <div class="df" id="actions"></div>`;
+  d.classList.remove('busy');d.classList.add('on');d.setAttribute('aria-hidden','false');document.getElementById('scrim').classList.add('on');
+  countCap();prevPieza();renderActions(p);
+}
+function countCap(){
+  const t=document.getElementById('e_caption');if(!t)return;
+  const reds=[...document.querySelectorAll('#e_redes input:checked')].map(i=>i.value);
+  const n=t.value.length,lim=reds.length?Math.min(...reds.map(r=>REDES[r].max)):2200,who=reds.find(r=>REDES[r].max===lim);
+  document.getElementById('capCount').innerHTML=`<span class="${n>lim?'bad':''}">${n} / ${lim.toLocaleString('es-CO')}</span> caracteres${who?' (límite de '+REDES[who].n+')':''}`;
+}
+function prevPieza(){
+  const v=((document.getElementById('e_pieza')||{}).value||'').trim(),pv=document.getElementById('pv');if(!pv)return;
+  if(!v){pv.innerHTML='<div class="img">Aún no hay pieza. Pega el link de Drive o Canva cuando esté lista.</div>';return}
+  const kind=/canva/.test(v)?'Diseño en Canva':/drive|docs\.google/.test(v)?'Archivo en Google Drive':/youtu|vimeo/.test(v)?'Video':'Enlace';
+  pv.innerHTML=`${isImg(v)?`<div class="img" style="background-image:url('${esc(v)}');background-size:cover"></div>`:`<div class="img" style="aspect-ratio:auto;padding:28px">${kind}<br><small style="font-weight:500">Se abre en una pestaña nueva para revisarla</small></div>`}<div class="lk">🔗 <a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></div>`;
+}
+function collect(p){
+  const g=id=>{const el=document.getElementById(id);return el?el.value:undefined};
+  if(!document.getElementById('e_titulo').disabled){
+    Object.assign(p,{titulo:g('e_titulo').trim()||'Sin título',fecha:g('e_fecha'),hora:g('e_hora')||'12:00',sede:g('e_sede'),formato:g('e_formato'),pilar:g('e_pilar'),nivel:g('e_nivel'),resp:g('e_resp')||null,caption:g('e_caption'),hashtags:g('e_hashtags'),pieza:g('e_pieza').trim(),
+      redes:[...document.querySelectorAll('#e_redes input:checked')].map(i=>i.value)});
+    if(!p.redes.length)p.redes=['igfb'];
+  }
+  const lp=document.getElementById('e_linkPub');if(lp&&!lp.disabled)p.linkPub=lp.value.trim();
+}
+function renderActions(p){
+  const r=R(),a=[],edit=canEdit(p),nuevo=p.id==='nuevo';
+  if(nuevo){a.push(`<button class="btn" onclick="act('guardar')">Guardar</button>`);a.push(`<button class="btn main" onclick="act('rev')">Guardar y enviar a revisión</button>`)}
+  else{
+    if(edit)a.push(`<button class="btn" onclick="act('guardar')">Guardar</button>`);
+    if((p.estado==='prog'||p.estado==='aju')&&edit)a.push(`<button class="btn main" onclick="act('rev')">Enviar a revisión</button>`);
+    if(p.estado==='rev'&&r.aprobar){a.push(`<button class="btn warn" onclick="act('aju')">Solicitar ajustes</button>`);a.push(`<button class="btn ok" onclick="act('apr')">Aprobar</button>`)}
+    if(p.estado==='rev'&&!r.aprobar)a.push(`<span class="note" style="flex:1">Pendiente de aprobación de Dirección general.</span>`);
+    if(p.estado==='apr'&&r.publicar)a.push(`<button class="btn main" onclick="act('pub')">Marcar como publicada</button>`);
+    if(p.estado==='apr'&&r.aprobar)a.push(`<button class="btn warn" onclick="act('aju')">Devolver a ajuste</button>`);
+    if(canDelete(p))a.push(`<button class="btn" style="margin-left:auto;color:var(--st-aju)" onclick="act('borrar')">Eliminar</button>`);
+    a.push(`<button class="btn" ${canDelete(p)?'':'style="margin-left:auto"'} onclick="act('dup')">Duplicar a otra sede</button>`);
+  }
+  document.getElementById('actions').innerHTML=a.join('');
+}
+async function act(k){
+  const p=getPost(openId);if(!p)return;
+  const box=document.getElementById('drawer');
+  try{
+    if(k==='borrar'){
+      if(!confirm('¿Eliminar esta publicación? Esta acción no se puede deshacer.'))return;
+      box.classList.add('busy');
+      const {error}=await sb.from('publicaciones').delete().eq('id',p.id);if(error)throw error;
+      toast('Publicación eliminada');closeD(true);await loadAll();return;
+    }
+    if(k==='dup'){
+      const otras=SEDES.filter(s=>s.id!==p.sede&&!s.general);
+      const n=prompt('¿A qué sede la duplicas? Escribe el número:\n'+otras.map((s,i)=>`${i+1}. ${s.nombre}`).join('\n'),'1');const s=otras[Number(n)-1];if(!s)return;
+      box.classList.add('busy');
+      const row={...toRow(p),sede:s.id,estado:'prog',link_pub:'',creado_por:me.id};
+      const {data,error}=await sb.from('publicaciones').insert(row).select('id').single();if(error)throw error;
+      await addHist(data.id,'Duplicó la publicación desde '+sede(p.sede).nombre);
+      toast('Duplicada en '+s.nombre);await loadAll();openPost(data.id);return;
+    }
+    const prev=p.estado;let texto=null,ajuste=false;
+    if(k==='aju'){const m=prompt('Describe los ajustes que se requieren:');if(m===null)return;texto='Solicitó ajustes: '+(m.trim()||'sin detalle');ajuste=true}
+    if(k==='pub'&&!document.getElementById('e_linkPub').value.trim()){const l=prompt('Pega el link de la publicación (opcional):','');if(l===null)return;document.getElementById('e_linkPub').value=l.trim()}
+    if(k==='rev'&&!document.getElementById('e_pieza').value.trim()&&!confirm('Aún no hay link de la pieza. ¿Enviar a revisión de todas formas?'))return;
+    collect(p);
+    box.classList.add('busy');
+    let id=p.id;
+    if(id==='nuevo'){
+      const {data,error}=await sb.from('publicaciones').insert({...toRow(p),estado:'prog',creado_por:me.id}).select('id').single();if(error)throw error;
+      id=data.id;await addHist(id,p.fecha?'Creó la publicación':'Guardó la idea en el banco de ideas');draft=null;
+    }
+    const next={rev:'rev',apr:'apr',aju:'aju',pub:'pub'}[k]||(id===p.id?prev:'prog');
+    if(id===p.id||next!=='prog'){
+      const {error}=await sb.from('publicaciones').update({...toRow(p),estado:next}).eq('id',id);if(error)throw error;
+    }
+    if(k==='rev'){await addHist(id,'Envió a revisión');toast('Enviada a revisión')}
+    if(k==='apr'){await addHist(id,'Aprobó la publicación');toast('Publicación aprobada')}
+    if(k==='aju'){await addHist(id,texto,true);toast(prev==='apr'?'Devuelta a ajuste':'Ajustes solicitados')}
+    if(k==='pub'){await addHist(id,'Marcó como publicada');toast('Marcada como publicada')}
+    if(k==='guardar')toast('Cambios guardados');
+    await loadAll();openPost(id);
+  }catch(err){console.error(err);toast(errMsg(err));box.classList.remove('busy')}
+}
+async function comment(){
+  const i=document.getElementById('e_com');const t=i.value.trim();if(!t||openId==='nuevo')return;
+  try{await addHist(openId,t);i.value='';await loadAll();openPost(openId)}catch(e){toast(errMsg(e))}
+}
+function closeD(skip){
+  openId=null;draft=null;const d=document.getElementById('drawer');d.classList.remove('on','busy');d.setAttribute('aria-hidden','true');document.getElementById('scrim').classList.remove('on');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('drawer').classList.contains('on'))closeD()});
+let tt;function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2600)}
+
+// ---------- Arrastrar y soltar ----------
+function dragStart(e,id){e.dataTransfer.setData('text/plain',id);e.dataTransfer.effectAllowed='move'}
+function dragOver(e){e.preventDefault();e.currentTarget.classList.add('drop')}
+async function dropOn(e,k){
+  e.preventDefault();e.currentTarget.classList.remove('drop');
+  const p=posts.find(x=>x.id===e.dataTransfer.getData('text/plain'));if(!p||p.fecha===k)return;
+  if(!canEdit(p)){toast('Tu perfil no puede cambiar la fecha de esta publicación');return}
+  const was=p.fecha;
+  try{
+    const {error}=await sb.from('publicaciones').update({fecha:k}).eq('id',p.id);if(error)throw error;
+    await addHist(p.id,was?`Cambió la fecha del ${fmtShort(was)} al ${fmtShort(k)}`:'Programó la idea para el '+fmtShort(k));
+    toast(was?'Fecha actualizada':'Idea programada');await loadAll();
+  }catch(err){toast(errMsg(err))}
+}
+
+// ---------- Calendario escolar ----------
+function openFechas(){
+  const canEd=R().fechas;openId=null;
+  const d=document.getElementById('drawer');
+  const list=[...fechas].sort((a,b)=>a.fecha.localeCompare(b.fecha)).filter(f=>f.fecha>=iso(addD(new Date(),-60)));
+  d.innerHTML=`<div class="dh"><h2>Calendario escolar</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
+  <div class="db">
+    <p class="note">Fechas que se marcan en la parrilla: eventos, izadas de bandera, entregas de informes, vacaciones y festivos. ${canEd?'':'Solo Dirección general y la comunicadora pueden editarlas.'}</p>
+    ${canEd?`<div class="row3"><label class="f">Fecha<input type="date" id="nf_fecha" value="${TODAY}"></label><label class="f">Sede<select id="nf_sede">${SEDES.map(s=>`<option value="${s.id}" ${s.general?'selected':''}>${s.general?'Todas':s.nombre}</option>`).join('')}</select></label><label class="f">&nbsp;<button class="btn main" onclick="addFecha()">Agregar</button></label></div>
+    <label class="f">Nombre<input id="nf_nombre" placeholder="Ej. Entrega de informes, Izada de bandera, Día del maestro"></label>`:''}
+    <div class="list"><table><thead><tr><th>Fecha</th><th>Evento</th><th>Sede</th><th></th></tr></thead><tbody>
+    ${list.map(f=>`<tr style="cursor:default"><td>${parse(f.fecha).toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</td><td>${esc(f.nombre)}</td><td>${f.sede==='gen'?'Todas':esc(sede(f.sede).nombre)}</td><td>${canEd?`<button class="btn" style="padding:3px 9px" onclick="delFecha('${f.id}')">Quitar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No hay fechas cargadas.</td></tr>'}
+    </tbody></table></div>
+  </div>`;
+  d.classList.remove('busy');d.classList.add('on');document.getElementById('scrim').classList.add('on');
+}
+async function addFecha(){
+  const n=document.getElementById('nf_nombre').value.trim(),f=document.getElementById('nf_fecha').value;
+  if(!n||!f){toast('Escribe la fecha y el nombre');return}
+  const {error}=await sb.from('fechas_escolares').insert({fecha:f,nombre:n,sede:document.getElementById('nf_sede').value});
+  if(error){toast(errMsg(error));return}
+  toast('Fecha agregada');await loadAll();openFechas();
+}
+async function delFecha(id){
+  if(!confirm('¿Quitar esta fecha del calendario escolar?'))return;
+  const {error}=await sb.from('fechas_escolares').delete().eq('id',id);
+  if(error){toast(errMsg(error));return}
+  await loadAll();openFechas();
+}
+
+// ---------- Resumen semanal ----------
+function exportItems(){const s=monday(cursor),e=addD(s,6);return{s,e,items:posts.filter(p=>p.fecha&&p.fecha>=iso(s)&&p.fecha<=iso(e)&&sedeOn.has(p.sede)).sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora))}}
+function exportText(){const{s,e,items}=exportItems();
+  let t=`*Parrilla de contenido · Aspaen Cali*\nSemana del ${s.toLocaleDateString('es-CO',{day:'numeric',month:'long'})} al ${e.toLocaleDateString('es-CO',{day:'numeric',month:'long'})}\n`;
+  let day='';items.forEach(p=>{if(p.fecha!==day){day=p.fecha;t+=`\n*${cap(fmtLong(p.fecha))}*\n`}
+    t+=`• ${p.hora} · ${sede(p.sede).nombre} · ${p.redes.map(r=>REDES[r].s).join('/')} · ${p.formato}: ${p.titulo} [${est(p.estado).n}]${p.pieza?'\n   Pieza: '+p.pieza:''}\n`});
+  t+=`\nTotal: ${items.length} publicaciones · ${items.filter(p=>p.estado==='rev').length} pendientes de aprobación`;return t}
+function openExport(){
+  const{s,e,items}=exportItems();openId=null;
+  const d=document.getElementById('drawer');
+  d.innerHTML=`<div class="dh"><h2>Resumen semanal</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
+  <div class="db">
+    <p class="note">Semana del ${s.toLocaleDateString('es-CO',{day:'numeric',month:'long'})} al ${e.toLocaleDateString('es-CO',{day:'numeric',month:'long'})}, con las sedes seleccionadas. Para otra semana, cámbiala en el calendario.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn main" onclick="copyExport()">Copiar para WhatsApp o correo</button><button class="btn" onclick="printExport()">Imprimir o guardar PDF</button></div>
+    <div id="printArea">
+      <h2 style="margin:0 0 2px">Parrilla de contenido · Aspaen Cali</h2>
+      <p style="margin:0 0 12px;color:var(--muted)">Semana del ${s.toLocaleDateString('es-CO',{day:'numeric',month:'long'})} al ${e.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})} · ${items.length} publicaciones</p>
+      ${items.length?items.map(p=>`<div style="border:1px solid var(--line);border-left:4px solid ${sede(p.sede).c};border-radius:8px;padding:8px 10px;margin-bottom:8px;break-inside:avoid">
+        <div style="font-size:12px;color:var(--muted);font-weight:600">${cap(fmtLong(p.fecha))} · ${p.hora} · ${esc(sede(p.sede).nombre)} · ${p.redes.map(r=>REDES[r].n).join(', ')} · ${esc(p.formato)} · ${nivel(p)}</div>
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:3px 0"><b>${esc(p.titulo)}</b>${badge(p)}</div>
+        ${p.caption?`<div style="font-size:12.5px;white-space:pre-wrap">${esc(p.caption)}</div>`:'<div style="font-size:12.5px;color:var(--muted)">Sin caption todavía</div>'}
+        ${p.pieza?`<div style="font-size:12px;margin-top:3px">Pieza: <a href="${esc(p.pieza)}" target="_blank" rel="noopener">${esc(p.pieza)}</a></div>`:''}
+      </div>`).join(''):'<p class="empty">No hay publicaciones esta semana.</p>'}
+    </div>
+  </div>`;
+  d.classList.remove('busy');d.classList.add('on');document.getElementById('scrim').classList.add('on');
+}
+function copyExport(){const t=exportText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Resumen copiado'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Resumen copiado')}catch(e){toast('No fue posible copiar')}a.remove()})}
+function printExport(){document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)}
+
+start();
+</script>
+</body>
+</html>
