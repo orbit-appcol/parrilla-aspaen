@@ -129,7 +129,8 @@ main{padding:16px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290
 .dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .dh h2{margin:0;font-size:17px;flex:1}
 .x{border:0;background:var(--soft);width:32px;height:32px;border-radius:50%;font-size:18px}
-.db{padding:18px 20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
+.db{padding:18px 20px;overflow-y:auto;flex:1;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px}
+.db>*{flex-shrink:0}
 .df{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fbfaf8}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
@@ -341,6 +342,15 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 .pie .pie-cali{height:38px;opacity:1}
 .pie .sedes-logos{gap:22px}
 @media (max-width:760px){.sedes-logos{display:grid;grid-template-columns:repeat(2,auto);gap:14px 28px;justify-items:center}.sedes-logos img{height:28px}.pie{gap:14px}.pie img{height:26px}.pie .pie-cali{height:32px;flex-basis:100%;object-fit:contain}}
+.drawer{height:100dvh}
+.fe-form{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.fe-form.editando{border-color:var(--brand-2);background:#f4f8fd}
+.fe-mes{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 0 4px}
+.fe-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--soft);font-size:13.5px}
+.fe-row.on{background:#f4f8fd}
+.fe-row b{min-width:62px;text-transform:capitalize}
+.fe-row span{flex:1}.fe-row small{display:block;color:var(--muted);font-size:11.5px}
+.fe-row .btn{padding:3px 10px}
 #aprBanner{grid-column:1/-1}
 #aprBanner:empty{display:none}
 #nubes{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;flex-direction:column;gap:10px;width:min(340px,calc(100vw - 36px))}
@@ -1119,27 +1129,34 @@ async function dropOn(e,k){
 }
 
 // ---------- Calendario escolar ----------
+let editFecha=null;
 function openFechas(){
   const canEd=R().fechas;openId=null;
   const d=document.getElementById('drawer');
-  const list=[...fechas].sort((a,b)=>a.fecha.localeCompare(b.fecha)).filter(f=>f.fecha>=iso(addD(new Date(),-60)));
-  d.innerHTML=`<div class="dh"><h2>Calendario escolar</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
+  const list=[...fechas].sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const ed=editFecha?fechas.find(f=>f.id===editFecha):null;
+  let mes='',rows='';
+  list.forEach(f=>{const m=cap(parse(f.fecha).toLocaleDateString('es-CO',{month:'long',year:'numeric'}));
+    if(m!==mes){mes=m;rows+=`<div class="fe-mes">${m}</div>`}
+    rows+=`<div class="fe-row ${ed&&ed.id===f.id?'on':''}"><b>${parse(f.fecha).toLocaleDateString('es-CO',{weekday:'short',day:'numeric'})}</b><span>${esc(f.nombre)}<small>${f.sede==='gen'?'Todas las sedes':esc(sede(f.sede).nombre)}</small></span>${canEd?`<button class="btn" onclick="editFecha='${f.id}';openFechas();document.getElementById('nf_nombre').focus()">Editar</button><button class="btn" style="color:var(--st-aju)" onclick="delFecha('${f.id}')" aria-label="Quitar">×</button>`:''}</div>`});
+  d.innerHTML=`<div class="dh"><h2>Calendario escolar</h2><button class="x" onclick="editFecha=null;closeD()" aria-label="Cerrar">×</button></div>
   <div class="db">
     <p class="note">Fechas que se marcan en la parrilla: eventos, izadas de bandera, entregas de informes, vacaciones y festivos. ${canEd?'':'Solo Dirección general y la comunicadora pueden editarlas.'}</p>
-    ${canEd?`<div class="row3"><label class="f">Fecha<input type="date" id="nf_fecha" value="${TODAY}"></label><label class="f">Sede<select id="nf_sede">${SEDES.map(s=>`<option value="${s.id}" ${s.general?'selected':''}>${s.general?'Todas':s.nombre}</option>`).join('')}</select></label><label class="f">&nbsp;<button class="btn main" onclick="addFecha()">Agregar</button></label></div>
-    <label class="f">Nombre<input id="nf_nombre" placeholder="Ej. Entrega de informes, Izada de bandera, Día del maestro"></label>`:''}
-    <div class="list"><table><thead><tr><th>Fecha</th><th>Evento</th><th>Sede</th><th></th></tr></thead><tbody>
-    ${list.map(f=>`<tr style="cursor:default"><td>${parse(f.fecha).toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</td><td>${esc(f.nombre)}</td><td>${f.sede==='gen'?'Todas':esc(sede(f.sede).nombre)}</td><td>${canEd?`<button class="btn" style="padding:3px 9px" onclick="delFecha('${f.id}')">Quitar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No hay fechas cargadas.</td></tr>'}
-    </tbody></table></div>
+    ${canEd?`<div class="fe-form ${ed?'editando':''}"><b>${ed?'Editar fecha':'Agregar fecha'}</b>
+      <div class="row"><label class="f">Fecha<input type="date" id="nf_fecha" value="${ed?ed.fecha:TODAY}"></label><label class="f">Sede<select id="nf_sede">${SEDES.map(s=>`<option value="${s.id}" ${(ed?ed.sede===s.id:s.general)?'selected':''}>${s.general?'Todas':s.nombre}</option>`).join('')}</select></label></div>
+      <label class="f">Nombre<input id="nf_nombre" value="${ed?esc(ed.nombre):''}" placeholder="Ej. Entrega de informes, Izada de bandera, Día del maestro" onkeydown="if(event.key==='Enter')addFecha()"></label>
+      <div style="display:flex;gap:8px">${ed?`<button class="btn" onclick="editFecha=null;openFechas()">Cancelar</button>`:''}<button class="btn main" style="margin-left:auto" onclick="addFecha()">${ed?'Guardar cambios':'Agregar'}</button></div></div>`:''}
+    <div class="fe-list">${rows||'<p class="empty">No hay fechas cargadas.</p>'}</div>
   </div>`;
   d.classList.remove('busy');d.classList.add('on');document.getElementById('scrim').classList.add('on');
+  if(ed)d.querySelector('.db').scrollTop=0;
 }
 async function addFecha(){
-  const n=document.getElementById('nf_nombre').value.trim(),f=document.getElementById('nf_fecha').value;
+  const n=document.getElementById('nf_nombre').value.trim(),f=document.getElementById('nf_fecha').value,sd=document.getElementById('nf_sede').value;
   if(!n||!f){toast('Escribe la fecha y el nombre');return}
-  const {error}=await sb.from('fechas_escolares').insert({fecha:f,nombre:n,sede:document.getElementById('nf_sede').value});
-  if(error){toast(errMsg(error));return}
-  toast('Fecha agregada');await loadAll();openFechas();
+  const q=editFecha?sb.from('fechas_escolares').update({fecha:f,nombre:n,sede:sd}).eq('id',editFecha):sb.from('fechas_escolares').insert({fecha:f,nombre:n,sede:sd});
+  const {error}=await q;if(error){toast(errMsg(error));return}
+  toast(editFecha?'Fecha actualizada':'Fecha agregada');editFecha=null;await loadAll();openFechas();
 }
 async function delFecha(id){
   if(!confirm('¿Quitar esta fecha del calendario escolar?'))return;
