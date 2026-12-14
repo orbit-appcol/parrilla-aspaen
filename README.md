@@ -3,7 +3,7 @@
 Calendario de contenido para las 4 sedes (Tayana y Entrevalles, preescolares; Juanambú y Tacurí, colegios). Incluye:
 
 - Vistas de mes, semana y lista.
-- Flujo de aprobación: Programado → En revisión → Aprobado → Publicado, con "En ajuste" cuando Dirección general solicita cambios.
+- Flujo de aprobación: Programado → En revisión → Aprobado → Publicado, con "En ajuste" cuando Dirección general solicita cambios y "No aprobado" cuando la descarta.
 - Banco de ideas.
 - Calendario escolar.
 - Resumen semanal.
@@ -19,6 +19,12 @@ Calendario de contenido para las 4 sedes (Tayana y Entrevalles, preescolares; Ju
 | Comunicadora (`com`) | Crear, editar, enviar a revisión, marcar publicada, editar el calendario escolar |
 | Community manager (`cm`) | Crear, editar, enviar a revisión, marcar publicada |
 | Practicante (`prac`) | Crear, editar y enviar a revisión |
+
+Quien figura como **responsable** de una publicación aprobada también puede marcarla como publicada, sin importar su rol.
+
+**Ajustes** (Dirección general, comunicadora y desarrollador): editar las listas de pilares, categorías, formatos y redes. En cada lista existe además la opción "Otro".
+
+**Avisos:** campana con contador y notificaciones flotantes para lo pendiente de aprobación, lo que hay que publicar en las próximas 24 horas, los ajustes solicitados y las publicaciones próximas que aún no están en revisión.
 | Desarrollador (`dev`) | Todo lo anterior; no aparece en la lista de responsables |
 
 Las reglas las hace cumplir la base de datos (`supabase/01_crear_parrilla.sql`), no solo la pantalla.
@@ -29,7 +35,7 @@ Las reglas las hace cumplir la base de datos (`supabase/01_crear_parrilla.sql`),
 2. **Supabase → Authentication → Sign In / Providers:** desactiva "Allow new users to sign up". Solo el administrador crea usuarios.
 3. **Supabase → Authentication → Users → Add user:** crea a cada persona con correo y contraseña y marca "Auto Confirm User".
 4. Pon los correos, nombres y roles en `supabase/02_usuarios.sql` y ejecútalo.
-5. Opcional: ejecuta `supabase/03_fechas_ejemplo.sql` para cargar un calendario escolar de ejemplo.
+5. Ejecuta también, en orden, `04_rol_desarrollador.sql` y `05_ajustes_no_aprobado.sql`. Opcional: `supabase/03_fechas_ejemplo.sql` para cargar un calendario escolar de ejemplo.
 6. En `index.html`, reemplaza `SUPABASE_URL` y `SUPABASE_KEY` por los de **Project Settings → API**. Usa la clave **pública** (anon / publishable), nunca la secret / service_role.
 7. **Cloudflare Pages:** conecta este repositorio. Sin comando de build; directorio de salida `/`.
 8. **Supabase → Authentication → URL Configuration:** en "Site URL" pon la dirección de Cloudflare Pages. Así funciona el enlace de "¿Olvidaste tu contraseña?".
