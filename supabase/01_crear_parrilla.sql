@@ -64,6 +64,16 @@ language sql stable security definer set search_path = public as $$
   select rol from public.perfiles where id = auth.uid() and activo
 $$;
 
+-- -------------------- Permisos de tabla --------------------
+-- Los proyectos nuevos de Supabase no abren las tablas creadas por SQL.
+-- Solo usuarios con sesión; las reglas por filas de abajo limitan qué puede hacer cada rol.
+grant usage on schema public to authenticated;
+grant select                         on public.perfiles         to authenticated;
+grant select, insert, update, delete on public.publicaciones    to authenticated;
+grant select, insert                 on public.historial        to authenticated;
+grant select, insert, delete         on public.fechas_escolares to authenticated;
+grant execute on function public.mi_rol() to authenticated;
+
 -- -------------------- Seguridad por filas --------------------
 alter table public.perfiles         enable row level security;
 alter table public.publicaciones    enable row level security;
