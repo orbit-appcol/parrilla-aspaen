@@ -8,7 +8,7 @@
 --
 -- Roles:
 --   direccion → Dirección general: aprueba o solicita ajustes, edita todo
---   com       → Comunicación: crea, edita, marca publicado, calendario escolar
+--   com       → Comunicadora: crea, edita, marca publicado, calendario escolar
 --   cm        → Community manager: crea, edita, marca publicado
 --   prac      → Practicante: crea y edita, no marca publicado
 --   dev       → Desarrollador: acceso total (no aparece como responsable)

@@ -16,7 +16,7 @@ Calendario de contenido para las 4 sedes (Tayana y Entrevalles, preescolares; Ju
 | Rol | Puede |
 | --- | --- |
 | Dirección general (`direccion`) | Aprobar, solicitar ajustes, editar todo, eliminar |
-| Comunicación (`com`) | Crear, editar, enviar a revisión, marcar publicada, editar el calendario escolar |
+| Comunicadora (`com`) | Crear, editar, enviar a revisión, marcar publicada, editar el calendario escolar |
 | Community manager (`cm`) | Crear, editar, enviar a revisión, marcar publicada |
 | Practicante (`prac`) | Crear, editar y enviar a revisión |
 | Desarrollador (`dev`) | Todo lo anterior; no aparece en la lista de responsables |

@@ -123,7 +123,7 @@ begin
   end if;
 
   -- Publicadas y aprobadas: solo Dirección general (o Desarrollador) las modifica,
-  -- salvo marcar como publicada (Comunicación o CM)
+  -- salvo marcar como publicada (comunicadora o CM)
   if old.estado = 'pub' and not admin then
     raise exception 'Solo Dirección general puede modificar una publicación ya publicada';
   end if;
@@ -140,7 +140,7 @@ begin
       raise exception 'Solo se aprueban publicaciones en revisión';
     end if;
     if new.estado = 'pub' and (r not in ('com','cm','dev') or old.estado <> 'apr') then
-      raise exception 'Solo Comunicación o el CM marcan como publicada una publicación aprobada';
+      raise exception 'Solo la comunicadora o el CM marcan como publicada una publicación aprobada';
     end if;
     if new.estado = 'rev' and old.estado not in ('prog','aju') then
       raise exception 'Esta publicación no se puede enviar a revisión';
