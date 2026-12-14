@@ -11,6 +11,7 @@
 --   com       → Comunicadora: crea, edita, marca publicado, calendario escolar
 --   cm        → Community manager: crea, edita, marca publicado
 --   prac      → Practicante: crea y edita, no marca publicado
+--   dev       → Desarrollador: acceso total (no aparece como responsable)
 -- =============================================================
 
 insert into public.perfiles (id, nombre, rol)

@@ -301,7 +301,8 @@ const ESTADOS=[
   {id:'pub',n:'Publicado',c:'var(--st-pub)',d:'Ya está en la red'},
 ];
 const ROLES={
-  direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true},
+  direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true,admin:true},
+  dev:{n:'Desarrollador',c:'#555b66',aprobar:true,publicar:true,fechas:true,admin:true,oculto:true},
   com:{n:'Comunicadora',c:'#8a5bb8',aprobar:false,publicar:true,fechas:true},
   cm:{n:'Community manager',c:'#d9822b',aprobar:false,publicar:true,fechas:false},
   prac:{n:'Practicante',c:'#2f7d5b',aprobar:false,publicar:false,fechas:false},
@@ -594,10 +595,10 @@ function renderSide(){
 // =============================================================
 // Ficha de la publicación
 // =============================================================
-const canEdit=p=>p.estado==='pub'||p.estado==='apr'?me.rol==='direccion':true;
-const canDelete=p=>me.rol==='direccion'||(p.creado_por===me.id&&p.estado!=='pub');
+const canEdit=p=>p.estado==='pub'||p.estado==='apr'?!!R().admin:true;
+const canDelete=p=>!!R().admin||(p.creado_por===me.id&&p.estado!=='pub');
 function openNew(fecha){
-  draft={id:'nuevo',fecha:fecha===''?'':(fecha||iso(cursor<new Date()?new Date():cursor)),hora:'12:00',sede:[...sedeOn].find(x=>x!=='gen')||'tay',redes:['igfb'],formato:'Post',pilar:PILARES[0],nivel:'Operativa',titulo:'',estado:'prog',resp:me.id,caption:'',pieza:'',linkPub:'',hashtags:'#AspaenCali',creado_por:me.id,hist:[]};
+  draft={id:'nuevo',fecha:fecha===''?'':(fecha||iso(cursor<new Date()?new Date():cursor)),hora:'12:00',sede:[...sedeOn].find(x=>x!=='gen')||'tay',redes:['igfb'],formato:'Post',pilar:PILARES[0],nivel:'Operativa',titulo:'',estado:'prog',resp:R().oculto?null:me.id,caption:'',pieza:'',linkPub:'',hashtags:'#AspaenCali',creado_por:me.id,hist:[]};
   openPost('nuevo');
 }
 const getPost=id=>id==='nuevo'?draft:posts.find(x=>x.id===id);
@@ -605,7 +606,7 @@ function openPost(id){
   const p=getPost(id);if(!p)return;openId=id;
   const edit=canEdit(p),dis=edit?'':'disabled';
   const flow=['prog','rev','apr','pub'].map(s=>`<span class="${p.estado===s||(s==='rev'&&p.estado==='aju')?'on':''}" style="--sc:${(p.estado==='aju'&&s==='rev')?'var(--st-aju)':est(s).c}">${s==='rev'&&p.estado==='aju'?'En ajuste':est(s).n}</span>`).join('<em>→</em>');
-  const team=perfiles.filter(x=>x.activo||x.id===p.resp);
+  const team=perfiles.filter(x=>(x.activo&&!(ROLES[x.rol]||{}).oculto)||x.id===p.resp);
   const d=document.getElementById('drawer');
   d.innerHTML=`
   <div class="dh"><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${sede(p.sede).c}"></span><h2>${esc(p.titulo||'Nueva publicación')}</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
@@ -632,7 +633,7 @@ function openPost(id){
     <label class="f">Hashtags<input id="e_hashtags" value="${esc(p.hashtags)}" ${dis}></label>
     <label class="f">Pieza terminada (link de Drive, Canva o imagen)<input id="e_pieza" value="${esc(p.pieza)}" placeholder="https://drive.google.com/…" oninput="prevPieza()" ${dis}></label>
     <div class="preview" id="pv"></div>
-    ${p.estado==='pub'||p.estado==='apr'?`<label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(R().publicar||me.rol==='direccion')?'':'disabled'}></label>`:''}
+    ${p.estado==='pub'||p.estado==='apr'?`<label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(R().publicar||R().admin)?'':'disabled'}></label>`:''}
     ${id!=='nuevo'?`<div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">Historial y comentarios</div>
       <div class="hist">${p.hist.map(h=>{const a=perfil(h.autor)||{nombre:'Usuario',rol:'prac'};return`<div class="hi ${h.ajuste?'aj':''}"><span class="av" style="--ac:${ROLES[a.rol].c}">${esc(ini(a.nombre))}</span><div class="bub">${esc(h.texto)}<small>${esc(a.nombre)} · ${new Date(h.created_at).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}, ${new Date(h.created_at).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</small></div></div>`}).join('')||'<p class="empty">Sin movimientos todavía.</p>'}</div>
       <div style="display:flex;gap:6px;margin-top:8px"><input id="e_com" placeholder="Escribe un comentario…" style="flex:1;border:1px solid var(--line);border-radius:999px;padding:7px 12px" onkeydown="if(event.key==='Enter')comment()"><button class="btn" onclick="comment()">Enviar</button></div>

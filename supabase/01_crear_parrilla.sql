@@ -10,7 +10,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.perfiles (
   id         uuid primary key references auth.users on delete cascade,
   nombre     text not null,
-  rol        text not null check (rol in ('direccion','com','cm','prac')),
+  rol        text not null check (rol in ('direccion','com','cm','prac','dev')),
   activo     boolean not null default true,
   created_at timestamptz not null default now()
 );
@@ -90,7 +90,7 @@ create policy pub_editar on public.publicaciones for update to authenticated
 
 drop policy if exists pub_borrar on public.publicaciones;
 create policy pub_borrar on public.publicaciones for delete to authenticated
-  using (public.mi_rol() = 'direccion' or (creado_por = auth.uid() and estado <> 'pub'));
+  using (public.mi_rol() in ('direccion','dev') or (creado_por = auth.uid() and estado <> 'pub'));
 
 -- Historial: todos leen y escriben a su nombre; nadie lo borra ni lo cambia
 drop policy if exists hist_ver on public.historial;
@@ -106,44 +106,46 @@ create policy fechas_ver on public.fechas_escolares for select to authenticated
   using (public.mi_rol() is not null);
 drop policy if exists fechas_crear on public.fechas_escolares;
 create policy fechas_crear on public.fechas_escolares for insert to authenticated
-  with check (public.mi_rol() in ('direccion','com'));
+  with check (public.mi_rol() in ('direccion','com','dev'));
 drop policy if exists fechas_borrar on public.fechas_escolares;
 create policy fechas_borrar on public.fechas_escolares for delete to authenticated
-  using (public.mi_rol() in ('direccion','com'));
+  using (public.mi_rol() in ('direccion','com','dev'));
 
 -- -------------------- Reglas del flujo de aprobación --------------------
 create or replace function public.validar_publicacion() returns trigger
 language plpgsql security definer set search_path = public as $$
-declare r text := public.mi_rol();
+declare
+  r     text := public.mi_rol();
+  admin boolean := r in ('direccion','dev');   -- Dirección general y Desarrollador
 begin
   if r is null then
     raise exception 'No tienes acceso a la parrilla';
   end if;
 
-  -- Publicadas y aprobadas: solo Dirección general las modifica,
+  -- Publicadas y aprobadas: solo Dirección general (o Desarrollador) las modifica,
   -- salvo marcar como publicada (comunicadora o CM)
-  if old.estado = 'pub' and r <> 'direccion' then
+  if old.estado = 'pub' and not admin then
     raise exception 'Solo Dirección general puede modificar una publicación ya publicada';
   end if;
-  if old.estado = 'apr' and r <> 'direccion'
+  if old.estado = 'apr' and not admin
      and not (new.estado = 'pub' and r in ('com','cm')) then
     raise exception 'Solo Dirección general puede modificar una publicación aprobada';
   end if;
 
   if new.estado <> old.estado then
-    if new.estado in ('apr','aju') and r <> 'direccion' then
+    if new.estado in ('apr','aju') and not admin then
       raise exception 'Solo Dirección general aprueba o solicita ajustes';
     end if;
     if new.estado = 'apr' and old.estado <> 'rev' then
       raise exception 'Solo se aprueban publicaciones en revisión';
     end if;
-    if new.estado = 'pub' and (r not in ('com','cm') or old.estado <> 'apr') then
+    if new.estado = 'pub' and (r not in ('com','cm','dev') or old.estado <> 'apr') then
       raise exception 'Solo la comunicadora o el CM marcan como publicada una publicación aprobada';
     end if;
     if new.estado = 'rev' and old.estado not in ('prog','aju') then
       raise exception 'Esta publicación no se puede enviar a revisión';
     end if;
-    if new.estado = 'prog' and r <> 'direccion' then
+    if new.estado = 'prog' and not admin then
       raise exception 'Solo Dirección general puede devolver una publicación a programado';
     end if;
   end if;

@@ -19,6 +19,7 @@ Calendario de contenido para las 4 sedes (Tayana y Entrevalles, preescolares; Ju
 | Comunicadora (`com`) | Crear, editar, enviar a revisión, marcar publicada, editar el calendario escolar |
 | Community manager (`cm`) | Crear, editar, enviar a revisión, marcar publicada |
 | Practicante (`prac`) | Crear, editar y enviar a revisión |
+| Desarrollador (`dev`) | Todo lo anterior; no aparece en la lista de responsables |
 
 Las reglas las hace cumplir la base de datos (`supabase/01_crear_parrilla.sql`), no solo la pantalla.
 
