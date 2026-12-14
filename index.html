@@ -289,7 +289,41 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 .sw span:before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .sw input:checked+span{background:var(--st-apr)}
 .sw input:checked+span:before{transform:translateX(20px)}
-.res-sec{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.res-sec{display:flex;flex-direction:column;gap:10px}
+.pubcard{border:1px solid #bfe0cd;background:#eef8f2;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.pc-top{display:flex;gap:10px;align-items:flex-start}.pc-top b{display:block;font-size:14.5px}.pc-top small{color:var(--muted);font-size:12px}
+.pc-ic{width:26px;height:26px;border-radius:50%;background:var(--st-pub);color:#fff;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+.lnk{display:flex;gap:6px;align-items:center}.lnk input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;background:#fff}
+.abrir{font-size:12.5px;font-weight:700;white-space:nowrap;text-decoration:none}
+.btn.sm{padding:5px 11px;font-size:12.5px;align-self:flex-start}
+.det{border:1px solid var(--line);border-radius:12px;background:#fff}.det summary{cursor:pointer;padding:11px 14px;font-weight:700;font-size:13.5px;color:var(--brand)}
+.det-in{padding:4px 14px 14px;display:flex;flex-direction:column;gap:14px}
+.ptabs{display:flex;gap:4px;padding:0 14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex-shrink:0;background:#fff}
+.ptabs::-webkit-scrollbar{display:none}
+.ptab{display:flex;align-items:center;gap:8px;border:0;background:none;padding:11px 10px 10px;border-bottom:2.5px solid transparent;cursor:pointer;text-align:left;font:inherit;color:var(--muted);white-space:nowrap}
+.ptab b{display:block;font-size:13.5px;color:var(--ink)}.ptab small{display:block;font-size:11px}
+.ptab .pt-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--muted);flex-shrink:0}
+.ptab.cur .pt-n{background:var(--brand);color:#fff}.ptab.ok .pt-n{background:var(--st-pub);color:#fff}
+.ptab.on{border-bottom-color:var(--brand)}.ptab.on b{color:var(--brand)}
+.ptab:disabled{opacity:.55;cursor:not-allowed}
+.ptab.hist-t{margin-left:auto}
+.tp{display:flex;flex-direction:column;gap:14px}.tp[hidden]{display:none}
+.tp-h b{display:block;font-size:16px}.tp-h span{font-size:13px;color:var(--muted)}
+.callout{border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.45;border:1px solid var(--line);background:var(--soft)}
+.callout b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.callout small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}
+.callout.aj{background:#fdf0ec;border-color:#f1c9bd}.callout.aj b{color:var(--st-aju)}
+.callout.no{background:#f7ecef;border-color:#e0c3cb}.callout.no b{color:#5b2333}
+.callout.rev{background:#fdf6e6;border-color:#f0dcae}.callout.rev b{color:#a8790f}
+.callout.ok{background:#eef8f2;border-color:#bfe0cd}.callout.ok b{color:var(--st-pub)}
+.btn.next{align-self:flex-end}
+.idea-h span{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.idea{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfaf7;display:flex;flex-direction:column;gap:12px}
+.idea-h{font-weight:700;font-size:14.5px}.idea .lbl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.parte{display:flex;gap:8px;align-items:center;margin-bottom:6px}.parte .pn{font-size:12px;font-weight:700;color:var(--brand);min-width:66px}
+.parte input{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;background:#fff}
+#i_refs .lnk{margin-bottom:6px}
+.xx{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
 .netbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .netbox .red{font-weight:700;margin-bottom:6px}
 .mgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -562,7 +596,7 @@ async function loadAll(){
     perfiles=pf;fechas=fs;
     aj.forEach(a=>{if(CFG[a.clave]&&Array.isArray(a.valores)&&a.valores.length)CFG[a.clave]=a.valores});
     const byPub={};hs.forEach(h=>{(byPub[h.pub_id]=byPub[h.pub_id]||[]).push(h)});
-    posts=pb.map(r=>({id:r.id,fecha:r.fecha||'',hora:(r.hora||'12:00').slice(0,5),sede:r.sede,redes:normRedes(r.redes),formato:r.formato,pilar:r.pilar,nivel:r.nivel,titulo:r.titulo,estado:r.estado,resp:r.resp,caption:r.caption||'',hashtags:r.hashtags||'',pieza:r.pieza||'',linkPub:r.link_pub||'',creado_por:r.creado_por,hist:byPub[r.id]||[]}));
+    posts=pb.map(r=>({id:r.id,fecha:r.fecha||'',hora:(r.hora||'12:00').slice(0,5),sede:r.sede,redes:normRedes(r.redes),formato:r.formato,pilar:r.pilar,nivel:r.nivel,titulo:r.titulo,estado:r.estado,resp:r.resp,caption:r.caption||'',hashtags:r.hashtags||'',pieza:r.pieza||'',linkPub:r.link_pub||'',publicadoAt:r.publicado_at||null,idea:normIdea(r.idea),creado_por:r.creado_por,hist:byPub[r.id]||[]}));
     setSync(true);buildFilters();render();renderNotis();
   }catch(err){console.error(err);setSync(false);toast('No fue posible cargar la parrilla. Revisa tu conexión.')}
 }
@@ -573,7 +607,9 @@ function subscribe(){
 }
 function setSync(ok){const el=document.getElementById('sync');if(!el)return;el.classList.toggle('off',!ok);el.lastChild.textContent=ok?' Sincronizado':' Sin conexión'}
 const errMsg=e=>{const m=(e&&e.message)||'';return /permission|policy|row-level/i.test(m)?'Tu perfil no tiene permiso para hacer esto':(m.length<140&&/[áéíóú]|Solo|No tienes|Esta /.test(m)?m:'No fue posible guardar. Intenta de nuevo.')};
-const toRow=p=>({fecha:p.fecha||null,hora:p.hora,sede:p.sede,redes:p.redes,formato:p.formato,pilar:p.pilar,nivel:nivel(p),titulo:p.titulo,estado:p.estado,resp:p.resp||null,caption:p.caption,hashtags:p.hashtags,pieza:p.pieza,link_pub:p.linkPub});
+const toRow=p=>({fecha:p.fecha||null,hora:p.hora,sede:p.sede,redes:p.redes,formato:p.formato,pilar:p.pilar,nivel:nivel(p),titulo:p.titulo,estado:p.estado,resp:p.resp||null,caption:p.caption,hashtags:p.hashtags,pieza:p.pieza,link_pub:p.linkPub,idea:p.idea||{}});
+const normIdea=i=>({objetivo:(i&&i.objetivo)||'',partes:(i&&Array.isArray(i.partes))?i.partes:[],material:(i&&i.material)||'',refs:(i&&Array.isArray(i.refs))?i.refs:[]});
+const ETQ_PARTE=f=>/carrusel/i.test(f)?'Imagen':/reel|video/i.test(f)?'Escena':/historia/i.test(f)?'Historia':'Parte';
 async function addHist(pubId,texto,ajuste=false){const {error}=await sb.from('historial').insert({pub_id:pubId,texto,ajuste,autor:me.id});if(error)throw error}
 
 // =============================================================
@@ -748,53 +784,126 @@ const canEdit=p=>['pub','apr','noap'].includes(p.estado)?!!R().admin:true;
 const canPublish=p=>!!R().publicar||(!!p.resp&&p.resp===me.id);
 const canDelete=p=>!!R().admin||(p.creado_por===me.id&&p.estado!=='pub');
 function openNew(fecha){
-  draft={id:'nuevo',fecha:fecha===''?'':(fecha||iso(cursor<new Date()?new Date():cursor)),hora:'12:00',sede:[...sedeOn].find(x=>x!=='gen')||'tay',redes:CFG.redes.filter(r=>/^(instagram|facebook)$/i.test(r)).length?CFG.redes.filter(r=>/^(instagram|facebook)$/i.test(r)):[CFG.redes[0]],formato:CFG.formatos[0],pilar:CFG.pilares[0],nivel:CFG.categorias.includes('Operativa')?'Operativa':CFG.categorias[0],titulo:'',estado:'prog',resp:R().oculto?null:me.id,caption:'',pieza:'',linkPub:'',hashtags:'#AspaenCali',creado_por:me.id,hist:[]};
+  draft={id:'nuevo',fecha:fecha===''?'':(fecha||iso(cursor<new Date()?new Date():cursor)),hora:'12:00',sede:[...sedeOn].find(x=>x!=='gen')||'tay',redes:CFG.redes.filter(r=>/^(instagram|facebook)$/i.test(r)).length?CFG.redes.filter(r=>/^(instagram|facebook)$/i.test(r)):[CFG.redes[0]],formato:CFG.formatos[0],pilar:CFG.pilares[0],nivel:CFG.categorias.includes('Operativa')?'Operativa':CFG.categorias[0],titulo:'',estado:'prog',resp:R().oculto?null:me.id,caption:'',pieza:'',linkPub:'',hashtags:'#AspaenCali',idea:normIdea(),creado_por:me.id,hist:[]};
   openPost('nuevo');
 }
 const getPost=id=>id==='nuevo'?draft:posts.find(x=>x.id===id);
+// Etapas de trabajo de una publicación (pestañas)
+const ETAPAS=[{k:'brief',n:'Brief',d:'Planeación'},{k:'pieza',n:'Pieza',d:'Desarrollo y aprobación'},{k:'pub',n:'Publicación',d:'Datos y resultados'}];
+const etapaDe=e=>({prog:0,rev:1,aju:1,noap:1,apr:2,pub:2})[e]??0;
+let curTab=null;
+function tabPost(k){
+  const d=document.getElementById('drawer');d.dataset.tab=k;
+  d.querySelectorAll('.ptab').forEach(b=>b.classList.toggle('on',b.dataset.t===k));
+  d.querySelectorAll('.tp').forEach(s=>s.hidden=s.dataset.t!==k);
+  if(curTab)curTab.tab=k;d.querySelector('.db').scrollTop=0;
+}
 function openPost(id){
   const p=getPost(id);if(!p)return;openId=id;
   const edit=canEdit(p),dis=edit?'':'disabled';
   const flow=p.estado==='noap'?`<span class="on" style="--sc:${est('noap').c}">No aprobado</span>`:['prog','rev','apr','pub'].map(s=>`<span class="${p.estado===s||(s==='rev'&&p.estado==='aju')?'on':''}" style="--sc:${(p.estado==='aju'&&s==='rev')?'var(--st-aju)':est(s).c}">${s==='rev'&&p.estado==='aju'?'En ajuste':est(s).n}</span>`).join('<em>→</em>');
   const team=perfiles.filter(x=>(x.activo&&!(ROLES[x.rol]||{}).oculto)||x.id===p.resp);
+  const et=etapaDe(p.estado),nuevo=id==='nuevo';
+  const def=(curTab&&curTab.id===id&&curTab.estado===p.estado)?curTab.tab:ETAPAS[et].k;
+  curTab={id,estado:p.estado,tab:def};
+  const ultAj=[...p.hist].reverse().find(h=>h.ajuste);
+  const tabs=ETAPAS.map((e,i)=>{const lock=i===2&&et<2,st=i<et||p.estado==='pub'?'ok':i===et?'cur':'';
+    return`<button class="ptab ${st}" data-t="${e.k}" ${lock?'disabled title="Se habilita cuando la pieza esté aprobada"':''} onclick="tabPost('${e.k}')"><span class="pt-n">${st==='ok'?'✓':lock?'🔒':i+1}</span><span><b>${e.n}</b><small>${e.d}</small></span></button>`}).join('')
+    +(nuevo?'':`<button class="ptab hist-t" data-t="hist" onclick="tabPost('hist')"><span><b>Historial</b><small>${p.hist.length} ${p.hist.length===1?'movimiento':'movimientos'}</small></span></button>`);
   const d=document.getElementById('drawer');
   d.innerHTML=`
   <div class="dh"><span class="dot" style="width:12px;height:12px;border-radius:50%;background:${sede(p.sede).c}"></span><h2>${esc(p.titulo||'Nueva publicación')}</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
+  <div class="ptabs">${tabs}</div>
   <div class="db">
-    ${id!=='nuevo'?`<div class="flow">${flow}</div>`:''}
-    <label class="f">Título interno<input id="e_titulo" value="${esc(p.titulo)}" placeholder="Ej. Novena de Navidad" ${dis}></label>
-    <div class="row3">
-      <label class="f">Fecha <span style="font-weight:500">(vacía = banco de ideas)</span><input type="date" id="e_fecha" value="${p.fecha}" ${dis}></label>
-      <label class="f">Hora de publicación<input type="time" id="e_hora" value="${p.hora}" ${dis}></label>
-      <label class="f">Sede<select id="e_sede" ${dis}>${SEDES.map(s=>`<option value="${s.id}" ${s.id===p.sede?'selected':''}>${s.nombre}${s.tipo?' · '+s.tipo:' · las 4 sedes'}</option>`).join('')}</select></label>
-    </div>
-    <div class="row3">
-      ${selOtro('e_formato','Formato',CFG.formatos,p.formato,dis)}
-      ${selOtro('e_pilar','Pilar',CFG.pilares,p.pilar,dis)}
-      ${selOtro('e_nivel','Categoría',CFG.categorias,nivel(p),dis)}
-    </div>
-    <div class="row">
-      <label class="f">Responsable<select id="e_resp" ${dis}><option value="">Sin asignar</option>${team.map(x=>`<option value="${x.id}" ${x.id===p.resp?'selected':''}>${esc(x.nombre)} · ${ROLES[x.rol].n}</option>`).join('')}</select></label>
-    </div>
-    <div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px">Dónde se publica</div>
-      <div class="nets" id="e_redes">${[...CFG.redes,...p.redes.filter(r=>!CFG.redes.includes(r))].map(r=>`<label><input type="checkbox" value="${esc(r)}" ${p.redes.includes(r)?'checked':''} ${dis} onchange="countCap()">${esc(r)}</label>`).join('')}<label><input type="checkbox" id="e_red_otra_chk" ${dis} onchange="document.getElementById('e_red_otra').style.display=this.checked?'':'none';countCap()">Otra</label></div>
-      <input id="e_red_otra" placeholder="¿Cuál? Ej. TikTok, LinkedIn" style="display:none;margin-top:6px;width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px" ${dis}></div>
-    <label class="f">Caption<textarea id="e_caption" placeholder="Texto de la publicación…" oninput="countCap()" ${dis}>${esc(p.caption)}</textarea></label>
-    <div class="count" id="capCount"></div>
-    <label class="f">Hashtags<input id="e_hashtags" value="${esc(p.hashtags)}" ${dis}></label>
-    <label class="f">Pieza terminada (link de Drive, Canva o imagen)<input id="e_pieza" value="${esc(p.pieza)}" placeholder="https://drive.google.com/…" oninput="prevPieza()" ${dis}></label>
-    <div class="preview" id="pv"></div>
-    ${p.estado==='pub'||p.estado==='apr'?`<label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(canPublish(p)||R().admin)?'':'disabled'}></label>`:''}
-    ${p.estado==='pub'?resultadosHTML(p):''}
-    ${id!=='nuevo'?`<div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px">Historial y comentarios</div>
+    ${!nuevo?`<div class="flow">${flow}</div>`:''}
+    ${!edit?`<p class="note">${p.estado==='apr'?'Pieza aprobada: el brief y la pieza solo los modifica Dirección general. Si se requiere un cambio, solicita que la devuelva a ajuste.':p.estado==='noap'?'Publicación no aprobada por Dirección general. Solo Dirección general puede reabrirla.':'Publicación ya publicada: el brief y la pieza solo los modifica Dirección general. El link y los resultados sí se pueden actualizar.'}</p>`:''}
+
+    <section class="tp" data-t="brief">
+      <div class="tp-h"><b>Brief de la publicación</b><span>Qué se va a publicar, dónde, cuándo y con qué propósito.</span></div>
+      <label class="f">Título interno<input id="e_titulo" value="${esc(p.titulo)}" placeholder="Ej. Novena de Navidad" ${dis}></label>
+      <div class="row3">
+        <label class="f">Fecha <span style="font-weight:500">(vacía = banco de ideas)</span><input type="date" id="e_fecha" value="${p.fecha}" ${dis}></label>
+        <label class="f">Hora de publicación<input type="time" id="e_hora" value="${p.hora}" ${dis}></label>
+        <label class="f">Sede<select id="e_sede" ${dis}>${SEDES.map(s=>`<option value="${s.id}" ${s.id===p.sede?'selected':''}>${s.nombre}${s.tipo?' · '+s.tipo:' · las 4 sedes'}</option>`).join('')}</select></label>
+      </div>
+      <div class="row3">
+        ${selOtro('e_formato','Formato',CFG.formatos,p.formato,dis).replace('onchange="','onchange="numParts();')}
+        ${selOtro('e_pilar','Pilar',CFG.pilares,p.pilar,dis)}
+        ${selOtro('e_nivel','Categoría',CFG.categorias,nivel(p),dis)}
+      </div>
+      <div class="row">
+        <label class="f">Responsable<select id="e_resp" ${dis}><option value="">Sin asignar</option>${team.map(x=>`<option value="${x.id}" ${x.id===p.resp?'selected':''}>${esc(x.nombre)} · ${ROLES[x.rol].n}</option>`).join('')}</select></label>
+      </div>
+      <div><div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px">Dónde se publica</div>
+        <div class="nets" id="e_redes">${[...CFG.redes,...p.redes.filter(r=>!CFG.redes.includes(r))].map(r=>`<label><input type="checkbox" value="${esc(r)}" ${p.redes.includes(r)?'checked':''} ${dis} onchange="countCap()">${esc(r)}</label>`).join('')}<label><input type="checkbox" id="e_red_otra_chk" ${dis} onchange="document.getElementById('e_red_otra').style.display=this.checked?'':'none';countCap()">Otra</label></div>
+        <input id="e_red_otra" placeholder="¿Cuál? Ej. TikTok, LinkedIn" style="display:none;margin-top:6px;width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px" ${dis}></div>
+      ${ideaHTML(p,dis)}
+      ${edit&&et===0?`<button class="btn next" onclick="tabPost('pieza')">Continuar a la pieza →</button>`:''}
+    </section>
+
+    <section class="tp" data-t="pieza" hidden>
+      <div class="tp-h"><b>Desarrollo de la pieza</b><span>La pieza terminada y el texto que la acompaña, listos para la revisión de Dirección general.</span></div>
+      ${p.estado==='aju'&&ultAj?`<div class="callout aj"><b>Ajustes solicitados</b>${esc(ultAj.texto.replace(/^Solicitó ajustes: /,''))}<small>${esc((perfil(ultAj.autor)||{nombre:''}).nombre)} · ${new Date(ultAj.created_at).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}</small></div>`:''}
+      ${p.estado==='noap'&&ultAj?`<div class="callout no"><b>No aprobada</b>${esc(ultAj.texto.replace(/^No aprobó la publicación:? ?/,'')||'Sin motivo indicado')}</div>`:''}
+      ${p.estado==='rev'?`<div class="callout rev"><b>En revisión</b>Dirección general está revisando esta pieza.</div>`:''}
+      <label class="f">Pieza terminada (link de Drive, Canva o imagen)<input id="e_pieza" value="${esc(p.pieza)}" placeholder="https://drive.google.com/…" oninput="prevPieza()" ${dis}></label>
+      <div class="preview" id="pv"></div>
+      <label class="f">Caption<textarea id="e_caption" placeholder="Texto de la publicación…" oninput="countCap()" ${dis}>${esc(p.caption)}</textarea></label>
+      <div class="count" id="capCount"></div>
+      <label class="f">Hashtags<input id="e_hashtags" value="${esc(p.hashtags)}" ${dis}></label>
+    </section>
+
+    <section class="tp" data-t="pub" hidden>
+      ${p.estado==='pub'?pubCardHTML(p)+resultadosHTML(p):p.estado==='apr'?`<div class="tp-h"><b>Lista para publicar</b><span>Dirección general aprobó la pieza. Programada para el ${p.fecha?fmtShort(p.fecha)+', '+p.hora:'día que se defina'}.</span></div>
+        <div class="callout ok"><b>Al publicarla</b>Sube la pieza en ${esc(p.redes.join(', '))}, pega aquí el link y marca la publicación como publicada. La fecha y la hora quedan registradas automáticamente.</div>
+        <label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(canPublish(p)||R().admin)?'':'disabled'}></label>`:`<p class="empty">Esta etapa se habilita cuando la pieza esté aprobada.</p>`}
+    </section>
+
+    ${nuevo?'':`<section class="tp" data-t="hist" hidden>
       <div class="hist">${p.hist.map(h=>{const a=perfil(h.autor)||{nombre:'Usuario',rol:'prac'};return`<div class="hi ${h.ajuste?'aj':''}"><span class="av" style="--ac:${ROLES[a.rol].c}">${esc(ini(a.nombre))}</span><div class="bub">${esc(h.texto)}<small>${esc(a.nombre)} · ${new Date(h.created_at).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}, ${new Date(h.created_at).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})}</small></div></div>`}).join('')||'<p class="empty">Sin movimientos todavía.</p>'}</div>
       <div style="display:flex;gap:6px;margin-top:8px"><input id="e_com" placeholder="Escribe un comentario…" style="flex:1;border:1px solid var(--line);border-radius:999px;padding:7px 12px" onkeydown="if(event.key==='Enter')comment()"><button class="btn" onclick="comment()">Enviar</button></div>
-    </div>`:''}
-    ${!edit?`<p class="note">${p.estado==='apr'?'Publicación aprobada: solo Dirección general puede modificarla. Si se requiere un cambio, solicita que la devuelva a ajuste.':p.estado==='noap'?'Publicación no aprobada por Dirección general. Solo Dirección general puede reabrirla.':'Publicación ya publicada: solo Dirección general puede modificarla.'}</p>`:''}
+    </section>`}
   </div>
   <div class="df" id="actions"></div>`;
   d.classList.remove('busy');d.classList.add('on');d.setAttribute('aria-hidden','false');document.getElementById('scrim').classList.add('on');
-  countCap();prevPieza();renderActions(p);if(p.estado==='pub')calcEng();
+  tabPost(def);countCap();prevPieza();renderActions(p);if(p.estado==='pub')calcEng();
+}
+function linkBtn(v){return v&&/^https?:\/\//.test(v)?`<a class="abrir" href="${esc(v)}" target="_blank" rel="noopener">Abrir ↗</a>`:''}
+function ideaHTML(p,dis){
+  const i=p.idea||normIdea(),et=ETQ_PARTE(p.formato);
+  const partes=i.partes.length?i.partes:[''];
+  return`<div class="idea"><div class="idea-h">💡 Idea de contenido <span>Cómo se va a construir la pieza</span></div>
+    <label class="f">Objetivo: ¿qué queremos lograr o mostrar?<textarea id="i_obj" rows="2" placeholder="Ej. Mostrar cómo viven los niños la novena y motivar a las familias a participar" ${dis}>${esc(i.objetivo)}</textarea></label>
+    <div><div class="lbl">Estructura <span style="font-weight:500">(qué va en cada ${et.toLowerCase()})</span></div>
+      <div id="i_partes">${partes.map((t,k)=>parteRow(t,k,et,dis)).join('')}</div>
+      ${dis?'':`<button type="button" class="btn sm" id="i_addp" onclick="addParte()">+ Agregar ${et.toLowerCase()}</button>`}</div>
+    <label class="f">Material para usar <span style="font-weight:500">(carpeta de fotos o videos)</span><div class="lnk"><input id="i_mat" value="${esc(i.material)}" placeholder="https://drive.google.com/…" ${dis}>${linkBtn(i.material)}</div></label>
+    <div><div class="lbl">Referencias <span style="font-weight:500">(videos o posts de ejemplo)</span></div>
+      <div id="i_refs">${(i.refs.length?i.refs:['']).map(u=>refRow(u,dis)).join('')}</div>
+      ${dis?'':`<button type="button" class="btn sm" onclick="document.getElementById('i_refs').insertAdjacentHTML('beforeend',refRow(''))">+ Agregar referencia</button>`}</div>
+  </div>`;
+}
+function parteRow(t,k,et,dis=''){return`<div class="parte"><span class="pn">${et} ${k+1}</span><input class="i_parte" value="${esc(t)}" placeholder="${k===0?'Ej. Portada: foto de los niños con el pesebre y el título':'Qué se ve o se dice aquí'}" ${dis}>${dis?'':`<button type="button" class="xx" onclick="this.parentNode.remove();numParts()" aria-label="Quitar">×</button>`}</div>`}
+function refRow(u,dis=''){return`<div class="lnk"><input class="i_ref" value="${esc(u)}" placeholder="https://instagram.com/reel/…" ${dis}>${linkBtn(u)}${dis?'':`<button type="button" class="xx" onclick="this.parentNode.remove()" aria-label="Quitar">×</button>`}</div>`}
+function addParte(){const box=document.getElementById('i_partes');box.insertAdjacentHTML('beforeend',parteRow('',box.children.length,ETQ_PARTE(valOtro('e_formato'))));box.lastElementChild.querySelector('input').focus()}
+function numParts(){const et=ETQ_PARTE(valOtro('e_formato'));document.querySelectorAll('#i_partes .pn').forEach((x,k)=>x.textContent=et+' '+(k+1));const b=document.getElementById('i_addp');if(b)b.textContent='+ Agregar '+et.toLowerCase()}
+function readIdea(){const v=id=>(document.getElementById(id)||{}).value||'';return{objetivo:v('i_obj').trim(),partes:[...document.querySelectorAll('.i_parte')].map(x=>x.value.trim()).filter(Boolean),material:v('i_mat').trim(),refs:[...document.querySelectorAll('.i_ref')].map(x=>x.value.trim()).filter(Boolean)}}
+function pubCuando(p){
+  if(p.publicadoAt)return new Date(p.publicadoAt);
+  const h=[...p.hist].reverse().find(h=>/^Marcó como publicada/.test(h.texto));if(h)return new Date(h.created_at);
+  if(p.fecha){const[hh,mm]=(p.hora||'12:00').split(':').map(Number);const d=parse(p.fecha);d.setHours(hh,mm);return d}return null;
+}
+function pubCardHTML(p){
+  const d=pubCuando(p),h=[...p.hist].reverse().find(h=>/^Marcó como publicada/.test(h.texto)),quien=h?perfil(h.autor):null;
+  const ok=canPublish(p)||R().admin,dias=d?Math.floor((new Date()-d)/864e5):0;
+  return`<div class="pubcard"><div class="pc-top"><span class="pc-ic">✓</span><div><b>Publicada${d?' el '+d.toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})+', '+d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}):''}</b><small>${quien?'Por '+esc(quien.nombre)+' · ':''}${d?(dias<1?'hoy':dias===1?'hace 1 día':'hace '+dias+' días'):''}${!resultados[p.id]&&dias<7?' · resultados recomendados desde el día 7':''}</small></div></div>
+    <div class="lnk"><input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="Pega aquí el link de la publicación" ${ok?'':'disabled'}>${p.linkPub?`<a class="abrir" href="${esc(p.linkPub)}" target="_blank" rel="noopener">Ver publicación ↗</a>`:''}${ok?`<button class="btn sm" onclick="saveLinkPub('${p.id}')">Guardar link</button>`:''}</div>
+  </div>`;
+}
+async function saveLinkPub(id){
+  const v=document.getElementById('e_linkPub').value.trim();
+  const {error}=await sb.from('publicaciones').update({link_pub:v}).eq('id',id);if(error){toast(errMsg(error));return}
+  toast('Link guardado');await loadAll();openPost(id);
 }
 function countCap(){
   const t=document.getElementById('e_caption');if(!t)return;
@@ -824,7 +933,7 @@ function collect(p){
   const g=id=>{const el=document.getElementById(id);return el?el.value:undefined};
   if(!document.getElementById('e_titulo').disabled){
     Object.assign(p,{titulo:g('e_titulo').trim()||'Sin título',fecha:g('e_fecha'),hora:g('e_hora')||'12:00',sede:g('e_sede'),formato:valOtro('e_formato'),pilar:valOtro('e_pilar'),nivel:valOtro('e_nivel'),resp:g('e_resp')||null,caption:g('e_caption'),hashtags:g('e_hashtags'),pieza:g('e_pieza').trim(),
-      redes:redesMarcadas()});
+      redes:redesMarcadas(),idea:readIdea()});
     if(!p.redes.length)p.redes=[CFG.redes[0]||'Instagram'];
   }
   const lp=document.getElementById('e_linkPub');if(lp&&!lp.disabled)p.linkPub=lp.value.trim();
@@ -886,6 +995,7 @@ async function act(k){
     if(k==='pub'){await addHist(id,'Marcó como publicada');toast('Marcada como publicada')}
     if(k==='noap'){await addHist(id,texto,true);toast('Marcada como no aprobada')}
     if(k==='guardar')toast('Cambios guardados');
+    if(p.id==='nuevo'&&curTab&&k==='guardar'){curTab.id=id;curTab.estado='prog'}
     await loadAll();openPost(id);
   }catch(err){console.error(err);toast(errMsg(err));box.classList.remove('busy')}
 }
@@ -1032,7 +1142,7 @@ function leadRow(l){return`<div class="row3 leadrow" style="margin-bottom:6px"><
 function resultadosHTML(p){
   const r=resultados[p.id]||{metricas:{},leads:[]};
   const quien=r.actualizado_por?perfil(r.actualizado_por):null;
-  return`<div class="res-sec"><h3 style="margin:4px 0 6px;font-size:15px">📊 Resultados</h3>
+  return`<div class="res-sec"><h3 style="margin:2px 0 4px;font-size:15px">📊 Resultados</h3>
     <p class="note">Registra los números de las estadísticas de la publicación en cada red. Lo ideal es hacerlo <b>7 días después</b> de publicar, cuando los números ya se estabilizaron. Deja en blanco lo que no aplique.</p>
     ${p.redes.map(rd=>`<div class="netbox"><div class="red">${esc(rd)}</div><div class="mgrid3">${CAMPOS.map(([k,l])=>`<label class="f">${l}<input type="number" min="0" inputmode="numeric" data-r="${esc(rd)}" data-k="${k}" value="${r.metricas&&r.metricas[rd]&&r.metricas[rd][k]?r.metricas[rd][k]:''}" oninput="calcEng()"></label>`).join('')}</div></div>`).join('')}
     <div class="eng" id="eng"></div>
