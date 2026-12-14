@@ -398,8 +398,10 @@ async function enter(){
   const {data:{user}}=await sb.auth.getUser();
   if(!user){showLogin();return}
   const {data,error}=await sb.from('perfiles').select('*').eq('id',user.id).maybeSingle();
-  if(error||!data||!data.activo){
-    document.getElementById('app').innerHTML=gateHTML('Sin acceso','Tu usuario existe, pero todavía no tiene un perfil activo en la parrilla. Pide al administrador que te asigne un rol.',`<button class="btn" onclick="logout()">Cerrar sesión</button>`);return;
+  if(error||!data||!data.activo||!ROLES[data.rol]){
+    const motivo=error?'No fue posible leer tu perfil: '+error.message:!data?'Tu usuario no tiene un perfil en la parrilla.':!data.activo?'Tu perfil está desactivado.':'Tu rol ('+data.rol+') no existe en esta versión de la herramienta.';
+    console.warn('Parrilla · sin acceso',{email:user.email,error,perfil:data});
+    document.getElementById('app').innerHTML=gateHTML('Sin acceso',`Ingresaste como <b>${esc(user.email)}</b>. ${esc(motivo)} Pide al administrador que revise tu acceso.`,`<button class="btn" onclick="logout()">Cerrar sesión</button>`);return;
   }
   me=data;
   document.getElementById('app').innerHTML=shellHTML();
