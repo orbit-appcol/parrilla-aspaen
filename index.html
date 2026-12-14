@@ -303,7 +303,7 @@ const ESTADOS=[
 const ROLES={
   direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true,admin:true},
   dev:{n:'Desarrollador',c:'#555b66',aprobar:true,publicar:true,fechas:true,admin:true,oculto:true},
-  com:{n:'Comunicadora',c:'#8a5bb8',aprobar:false,publicar:true,fechas:true},
+  com:{n:'Comunicación',c:'#8a5bb8',aprobar:false,publicar:true,fechas:true},
   cm:{n:'Community manager',c:'#d9822b',aprobar:false,publicar:true,fechas:false},
   prac:{n:'Practicante',c:'#2f7d5b',aprobar:false,publicar:false,fechas:false},
 };
@@ -754,7 +754,7 @@ function openFechas(){
   const list=[...fechas].sort((a,b)=>a.fecha.localeCompare(b.fecha)).filter(f=>f.fecha>=iso(addD(new Date(),-60)));
   d.innerHTML=`<div class="dh"><h2>Calendario escolar</h2><button class="x" onclick="closeD()" aria-label="Cerrar">×</button></div>
   <div class="db">
-    <p class="note">Fechas que se marcan en la parrilla: eventos, izadas de bandera, entregas de informes, vacaciones y festivos. ${canEd?'':'Solo Dirección general y la comunicadora pueden editarlas.'}</p>
+    <p class="note">Fechas que se marcan en la parrilla: eventos, izadas de bandera, entregas de informes, vacaciones y festivos. ${canEd?'':'Solo Dirección general y Comunicación pueden editarlas.'}</p>
     ${canEd?`<div class="row3"><label class="f">Fecha<input type="date" id="nf_fecha" value="${TODAY}"></label><label class="f">Sede<select id="nf_sede">${SEDES.map(s=>`<option value="${s.id}" ${s.general?'selected':''}>${s.general?'Todas':s.nombre}</option>`).join('')}</select></label><label class="f">&nbsp;<button class="btn main" onclick="addFecha()">Agregar</button></label></div>
     <label class="f">Nombre<input id="nf_nombre" placeholder="Ej. Entrega de informes, Izada de bandera, Día del maestro"></label>`:''}
     <div class="list"><table><thead><tr><th>Fecha</th><th>Evento</th><th>Sede</th><th></th></tr></thead><tbody>
