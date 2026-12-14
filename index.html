@@ -264,6 +264,7 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 .busy{opacity:.6;pointer-events:none}
 @media (max-width:760px){.me>div{display:none}.sync{display:none}}
 .bell{position:relative;padding:7px 11px;font-size:15px}
+.bell-n[hidden]{display:none}
 .bell-n{position:absolute;top:-4px;right:-4px;background:var(--st-aju);color:#fff;font-size:10.5px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 .bell-pop{width:min(360px,92vw);max-height:70vh;overflow:auto;padding:6px}
 .bell-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 10px}
@@ -328,6 +329,18 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 @media (max-width:900px){.kgrid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
 @media (max-width:520px){.mgrid3{grid-template-columns:repeat(2,1fr)}.mgrid3 input{font-size:16px}}
 @media print{body.printing-rep *{visibility:hidden}body.printing-rep #rep,body.printing-rep #rep *{visibility:visible}body.printing-rep #rep{position:absolute;left:0;top:0;width:100%}body.printing-rep .noprint{display:none!important}}
+
+.gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.gate-logo{display:block;height:64px;width:auto;margin:0 auto 14px}
+.gate-app{text-align:center;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.gate h1{text-align:center}.gate .box>p{text-align:center}
+.sedes-logos{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:wrap}
+.sedes-logos img{height:30px;width:auto;opacity:.85}
+.pie{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:22px 20px 34px;border-top:1px solid var(--line);margin-top:10px}
+.pie img{height:28px;width:auto;opacity:.85}
+.pie .pie-cali{height:38px;opacity:1}
+.pie .sedes-logos{gap:22px}
+@media (max-width:760px){.sedes-logos{display:grid;grid-template-columns:repeat(2,auto);gap:14px 28px;justify-items:center}.sedes-logos img{height:28px}.pie{gap:14px}.pie img{height:26px}.pie .pie-cali{height:32px;flex-basis:100%;object-fit:contain}}
 #aprBanner{grid-column:1/-1}
 #aprBanner:empty{display:none}
 #nubes{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;flex-direction:column;gap:10px;width:min(340px,calc(100vw - 36px))}
@@ -376,6 +389,7 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 const SUPABASE_URL='https://ltieqfvvnhbjirrysafj.supabase.co';
 const SUPABASE_KEY='sb_publishable_Iknig_jZTxo_nQknnnrqcA_cmr7Jj7j';
 
+const LOGOS_SEDES=`<div class="sedes-logos" aria-label="Sedes de Aspaen Cali"><img src="logos/tayana.webp" alt="Aspaen Tayana, preescolar"><img src="logos/entrevalles.webp" alt="Aspaen Entrevalles, preescolar"><img src="logos/juanambu.webp" alt="Aspaen Juanambú"><img src="logos/tacuri.webp" alt="Aspaen Tacurí"></div>`;
 const SEDES=[
   {id:'tay',nombre:'Tayana',tipo:'Preescolar',c:'var(--s1)'},
   {id:'ent',nombre:'Entrevalles',tipo:'Preescolar',c:'var(--s2)'},
@@ -453,7 +467,7 @@ async function start(){
   if(data.session)await enter();else showLogin();
 }
 function gateHTML(title,text,inner){
-  return`<div class="gate"><div class="box"><div class="logo"><i>AC</i><div>Parrilla de contenido<small>Aspaen Cali</small></div></div><h1>${title}</h1><p>${text}</p>${inner}</div></div>`;
+  return`<div class="gate"><div class="box"><img class="gate-logo" src="logos/aspaen-cali.webp" alt="Aspaen Cali"><div class="gate-app">Parrilla de contenido</div><h1>${title}</h1><p>${text}</p>${inner}</div>${LOGOS_SEDES}</div>`;
 }
 function showLogin(msg=''){
   document.getElementById('app').innerHTML=gateHTML('Inicia sesión','Ingresa con el correo y la contraseña que te asignaron.',`
@@ -595,7 +609,8 @@ function shellHTML(){
     <div class="panel"><h3 style="display:flex;justify-content:space-between;align-items:center">Calendario escolar <button class="btn" style="padding:3px 10px" onclick="openFechas()">${r.fechas?'Editar':'Ver'}</button></h3><div id="fechasList"></div></div>
     <div class="panel"><h3>Estados</h3><div class="legend" id="legend"></div></div>
   </aside>
-</main>`;
+</main>
+<footer class="pie"><img class="pie-cali" src="logos/aspaen-cali.webp" alt="Aspaen Cali">${LOGOS_SEDES}</footer>`;
 }
 function toggleMenu(force){const m=document.getElementById('menuPop');if(m)m.classList.toggle('on',force);}
 function toggleBell(force){const m=document.getElementById('bellPop');if(m)m.classList.toggle('on',force);}
