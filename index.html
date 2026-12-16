@@ -107,12 +107,17 @@ img.thumb{object-fit:cover;display:block}
 .list tr:hover td{background:#fbfaf8;cursor:pointer}
 
 /* side */
-.side{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;align-items:start}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.scol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.legend-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:-4px}
+.legend-bar .lb-t{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.legend-bar .badge{font-size:11.5px;padding:3px 9px;cursor:default}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
 .panel h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kpi{background:var(--soft);border-radius:10px;padding:8px 10px}
-.kpi b{font-size:20px;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kpi{background:var(--kb,var(--soft));border-radius:10px;padding:10px 12px;border-top:3px solid var(--kc,#c9c6bf)}
+.kpi b{font-size:22px;display:block;line-height:1.15;color:var(--kt,var(--ink))}
 .kpi span{font-size:11.5px;color:var(--muted);font-weight:600}
 .bal{display:flex;flex-direction:column;gap:7px}
 .bal-row{display:grid;grid-template-columns:96px 1fr 26px;gap:8px;align-items:center;font-size:12px;font-weight:600}
@@ -654,13 +659,19 @@ function shellHTML(){
 <main>
   <div id="aprBanner"></div>
   <section id="view"></section>
+  <div class="legend-bar" id="legend"></div>
   <aside class="side">
+    <div class="scol">
     <div class="panel"><h3 id="kTitle">Este mes</h3><div class="kpis" id="kpis"></div></div>
-    <div class="panel"><h3 id="inboxTitle">En revisión</h3><div id="inbox"></div></div>
-    <div class="panel"><h3 style="display:flex;justify-content:space-between;align-items:center">Banco de ideas <button class="btn" style="padding:3px 10px" onclick="openNew('')">+ Idea</button></h3><p class="empty" style="margin:-4px 0 8px;font-size:11.5px">Arrastra una idea a un día del calendario, o ábrela y asígnale una fecha.</p><div id="ideas"></div></div>
     <div class="panel"><h3>Balance por sede</h3><div class="bal" id="bal"></div></div>
+    </div>
+    <div class="scol">
+    <div class="panel"><h3 id="inboxTitle">En revisión</h3><div id="inbox"></div></div>
+    </div>
+    <div class="scol">
+    <div class="panel"><h3 style="display:flex;justify-content:space-between;align-items:center">Banco de ideas <button class="btn" style="padding:3px 10px" onclick="openNew('')">+ Idea</button></h3><p class="empty" style="margin:-4px 0 8px;font-size:11.5px">Arrastra una idea a un día del calendario, o ábrela y asígnale una fecha.</p><div id="ideas"></div></div>
     <div class="panel"><h3 style="display:flex;justify-content:space-between;align-items:center">Calendario escolar <button class="btn" style="padding:3px 10px" onclick="openFechas()">${r.fechas?'Editar':'Ver'}</button></h3><div id="fechasList"></div></div>
-    <div class="panel"><h3>Estados</h3><div class="legend" id="legend"></div></div>
+    </div>
   </aside>
 </main>
 <footer class="pie"><img class="pie-cali" src="logos/aspaen-cali.webp" alt="Aspaen Cali">${LOGOS_SEDES}</footer>`;
@@ -776,7 +787,7 @@ function renderSide(){
   const inR=posts.filter(p=>p.fecha&&p.fecha>=from&&p.fecha<=to&&sedeOn.has(p.sede));
   document.getElementById('kTitle').textContent=label;
   const c=id=>inR.filter(p=>p.estado===id).length;
-  document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${inR.length}</b><span>Publicaciones</span></div><div class="kpi"><b>${c('rev')}</b><span>Por aprobar</span></div><div class="kpi"><b>${c('aju')}</b><span>En ajuste</span></div><div class="kpi"><b>${c('pub')}</b><span>Publicadas</span></div>`;
+  document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${inR.length}</b><span>Publicaciones</span></div><div class="kpi" style="--kb:var(--sb-rev);--kc:var(--st-rev);--kt:var(--tx-rev)"><b>${c('rev')}</b><span>Por aprobar</span></div><div class="kpi" style="--kb:var(--sb-aju);--kc:var(--st-aju);--kt:var(--tx-aju)"><b>${c('aju')}</b><span>En ajuste</span></div><div class="kpi" style="--kb:var(--sb-pub);--kc:var(--st-pub);--kt:var(--tx-pub)"><b>${c('pub')}</b><span>Publicadas</span></div>`;
   const dir=!!R().principal;
   const list=posts.filter(p=>(dir?p.estado==='rev':(p.estado==='rev'||p.estado==='aju'))&&sedeOn.has(p.sede)).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9'));
   document.getElementById('inboxTitle').textContent=dir?'Pendientes de tu aprobación':'En revisión y ajuste';
@@ -787,7 +798,7 @@ function renderSide(){
   document.getElementById('bal').innerHTML=SEDES.map(s=>{const n=inR.filter(p=>p.sede===s.id).length;return`<div class="bal-row"><span>${esc(s.nombre)}${s.tipo?`<small style="display:block;color:var(--muted);font-weight:500;font-size:10.5px;margin-top:-2px">${s.tipo}</small>`:''}</span><div class="tr"><i style="width:${n/max*100}%;--c:${s.c}"></i></div><span>${n}</span></div>`}).join('');
   const prox=fechas.filter(f=>f.fecha>=from&&f.fecha<=to).sort((a,b)=>a.fecha.localeCompare(b.fecha));
   document.getElementById('fechasList').innerHTML=prox.length?prox.map(f=>`<div style="display:flex;gap:8px;font-size:12.5px;padding:3px 0"><b style="min-width:46px">${fmtShort(f.fecha)}</b><span>${esc(f.nombre)}<span style="color:var(--muted)">${f.sede!=='gen'?' · '+esc(sede(f.sede).nombre):''}</span></span></div>`).join(''):'<p class="empty">Sin fechas en este periodo.</p>';
-  document.getElementById('legend').innerHTML=ESTADOS.map(e=>`<div><i class="st" style="background:${e.c}"></i><b>${e.n}</b><span style="color:var(--muted)">· ${e.d}</span></div>`).join('');
+  document.getElementById('legend').innerHTML='<span class="lb-t">Estados</span>'+ESTADOS.map(e=>`<span class="badge" style="${stVars(e.id)}" title="${esc(e.d)}">${e.n}</span>`).join('');
 }
 
 // =============================================================
