@@ -95,6 +95,7 @@ main{padding:16px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290
 .net{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--soft);color:var(--ink)}
 .badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;color:var(--stx,#fff);background:var(--sb,var(--sc));display:inline-flex;align-items:center;gap:4px}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sc)}
+.pchip{display:inline-block;font-size:10.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-bottom:5px}
 .thumb{width:100%;aspect-ratio:4/3;border-radius:7px;background:var(--soft) center/cover no-repeat;margin-bottom:6px;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:600}
 
 /* list */
@@ -709,7 +710,7 @@ const persDe=k=>prefs.cal_personal?personales.filter(x=>x.fecha===k).sort((a,b)=
 const persCard=x=>`<div class="card personal" onclick="openPersonal('${x.id}')"><div class="meta"><span>${x.hora}</span><span class="lock">🔒 Personal</span></div><h4>${esc(x.titulo)}</h4></div>`;
 function thumbFor(p){
   if(isImg(p.pieza))return`<div class="thumb" style="background-image:url('${esc(p.pieza)}')"></div>`;
-  if(p.pieza)return`<div class="thumb">${/canva/.test(p.pieza)?'Diseño en Canva':/drive|docs\.google/.test(p.pieza)?'Archivo en Drive':'Pieza enlazada'}</div>`;
+  if(p.pieza)return`<div class="pchip">🔗 ${/canva/.test(p.pieza)?'Diseño en Canva':/docs\.google/.test(p.pieza)?'Documento en Drive':/drive/.test(p.pieza)?'Archivo en Drive':'Pieza enlazada'}</div>`;
   return'';
 }
 const markHTML=f=>`<span class="mark" title="${esc(f.nombre)}">★ ${esc(f.nombre)}${f.sede!=='gen'?' · '+esc(sede(f.sede).nombre):''}</span>`;
