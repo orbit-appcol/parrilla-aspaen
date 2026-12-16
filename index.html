@@ -96,6 +96,7 @@ main{padding:16px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290
 .badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;color:var(--stx,#fff);background:var(--sb,var(--sc));display:inline-flex;align-items:center;gap:4px}
 .badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sc)}
 .pchip{display:inline-block;font-size:10.5px;font-weight:600;color:var(--muted);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-bottom:5px}
+img.thumb{object-fit:cover;display:block}
 .thumb{width:100%;aspect-ratio:4/3;border-radius:7px;background:var(--soft) center/cover no-repeat;margin-bottom:6px;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:600}
 
 /* list */
@@ -687,6 +688,10 @@ const marcas=k=>fechas.filter(f=>f.fecha===k&&(f.sede==='gen'||sedeOn.has(f.sede
 const netTags=p=>p.redes.map(r=>`<span class="net" title="${esc(r)}">${esc(siglaRed(r))}</span>`).join('');
 const badge=p=>{const e=est(p.estado);return`<span class="badge" style="${stVars(p.estado)}">${e.n}</span>`};
 const isImg=v=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(v);
+// Vista previa de archivos de Google Drive (requiere que el archivo esté compartido con quien lo ve)
+const driveId=v=>{const m=(v||'').match(/(?:drive|docs)\.google\.com\/(?:file|document|presentation|spreadsheets)\/(?:u\/\d+\/)?d\/([\w-]{20,})|[?&]id=([\w-]{20,})/);return m?(m[1]||m[2]):null};
+const driveThumb=(v,w=600)=>{const id=driveId(v);return id?`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`:null};
+const piezaKind=v=>/canva/.test(v)?'Diseño en Canva':/docs\.google/.test(v)?'Documento en Drive':/drive/.test(v)?'Archivo en Drive':'Pieza enlazada';
 
 // ---------- Vistas ----------
 function render(){
@@ -710,7 +715,9 @@ const persDe=k=>prefs.cal_personal?personales.filter(x=>x.fecha===k).sort((a,b)=
 const persCard=x=>`<div class="card personal" onclick="openPersonal('${x.id}')"><div class="meta"><span>${x.hora}</span><span class="lock">🔒 Personal</span></div><h4>${esc(x.titulo)}</h4></div>`;
 function thumbFor(p){
   if(isImg(p.pieza))return`<div class="thumb" style="background-image:url('${esc(p.pieza)}')"></div>`;
-  if(p.pieza)return`<div class="pchip">🔗 ${/canva/.test(p.pieza)?'Diseño en Canva':/docs\.google/.test(p.pieza)?'Documento en Drive':/drive/.test(p.pieza)?'Archivo en Drive':'Pieza enlazada'}</div>`;
+  const dt=driveThumb(p.pieza,400);
+  if(dt)return`<img class="thumb" src="${dt}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;pchip&quot;>🔗 ${piezaKind(p.pieza)}</div>'">`;
+  if(p.pieza)return`<div class="pchip">🔗 ${piezaKind(p.pieza)}</div>`;
   return'';
 }
 const markHTML=f=>`<span class="mark" title="${esc(f.nombre)}">★ ${esc(f.nombre)}${f.sede!=='gen'?' · '+esc(sede(f.sede).nombre):''}</span>`;
@@ -921,7 +928,8 @@ function prevPieza(){
   const v=((document.getElementById('e_pieza')||{}).value||'').trim(),pv=document.getElementById('pv');if(!pv)return;
   if(!v){pv.innerHTML='<div class="img">Aún no hay pieza. Pega el link de Drive o Canva cuando esté lista.</div>';return}
   const kind=/canva/.test(v)?'Diseño en Canva':/drive|docs\.google/.test(v)?'Archivo en Google Drive':/youtu|vimeo/.test(v)?'Video':'Enlace';
-  pv.innerHTML=`${isImg(v)?`<div class="img" style="background-image:url('${esc(v)}');background-size:cover"></div>`:`<div class="img" style="aspect-ratio:auto;padding:28px">${kind}<br><small style="font-weight:500">Se abre en una pestaña nueva para revisarla</small></div>`}<div class="lk">🔗 <a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></div>`;
+  const dt=driveThumb(v,1000);
+  pv.innerHTML=`${isImg(v)||dt?`<div class="img" style="background-image:url('${esc(dt||v)}')"></div>`:`<div class="img" style="aspect-ratio:auto;padding:28px">${kind}<br><small style="font-weight:500">Se abre en una pestaña nueva para revisarla</small></div>`}<div class="lk">🔗 <a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></div>`;
 }
 // Lista desplegable con "Otro…" que deja escribir el valor
 function selOtro(id,label,lista,valor,dis){
