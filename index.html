@@ -13,7 +13,9 @@
   --bg:#f6f5f2;--card:#fff;--ink:#1d1f23;--muted:#666b73;--line:#e4e2dc;--soft:#efede8;
   --brand:#1f3a5f;--brand-2:#2e5a8a;
   --s1:#d9822b;--s2:#c0528a;--s3:#2f7d5b;--s4:#3d6fb6;
-  --st-prog:#7a7f87;--st-rev:#b7791f;--st-aju:#c0392b;--st-apr:#2f7d5b;--st-pub:#1f3a5f;
+  --st-prog:#9aa3af;--st-rev:#f5b700;--st-aju:#f0563a;--st-apr:#22c55e;--st-pub:#2b9be6;
+  --sb-prog:#eef0f3;--sb-rev:#fff1bf;--sb-aju:#ffe0d9;--sb-apr:#d9f7e3;--sb-pub:#dbeefe;--sb-noap:#f1e4e8;
+  --tx-prog:#374151;--tx-rev:#6b4f00;--tx-aju:#9a2c17;--tx-apr:#13693a;--tx-pub:#0b5c8a;--tx-noap:#5b2333;
   --r:12px;
 }
 *{box-sizing:border-box}
@@ -35,8 +37,8 @@ a{color:var(--brand-2)}
 .btn:hover{background:var(--soft)}
 .btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn.main:hover{background:var(--brand-2)}
-.btn.ok{background:var(--st-apr);border-color:var(--st-apr);color:#fff}
-.btn.warn{background:#fff;border-color:var(--st-aju);color:var(--st-aju)}
+.btn.ok{background:#15803d;border-color:#15803d;color:#fff}
+.btn.warn{background:#fff;border-color:#c2410c;color:#c2410c}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* toolbar */
@@ -69,8 +71,8 @@ main{padding:16px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290
 .mcell.today .dnum{background:var(--brand);color:#fff}
 .dnum{font-weight:700;font-size:12.5px;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center}
 .mark{font-size:10.5px;font-weight:600;color:#8a5a00;background:#fff4dc;border-radius:6px;padding:1px 6px;margin:2px 0 3px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mitem{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 5px;border-radius:6px;margin-top:3px;background:var(--soft);white-space:nowrap;overflow:hidden;cursor:pointer;border-left:3px solid var(--c)}
-.mitem:hover{background:#e6e3dc}
+.mitem{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 6px;border-radius:0 6px 6px 0;margin-top:3px;background:var(--sb,var(--soft));color:var(--stx,var(--ink));font-weight:500;white-space:nowrap;overflow:hidden;cursor:pointer;border-left:3px solid var(--c)}
+.mitem:hover{filter:brightness(.95)}
 .mitem span{overflow:hidden;text-overflow:ellipsis}
 .st{width:8px;height:8px;border-radius:50%;flex:none}
 .more{font-size:11px;color:var(--muted);font-weight:600;margin-top:3px;padding-left:4px}
@@ -85,13 +87,14 @@ main{padding:16px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 290
 .wbody{padding:8px;display:flex;flex-direction:column;gap:8px;flex:1}
 .wadd{margin-top:auto;border:1px dashed var(--line);background:none;border-radius:10px;padding:6px;color:var(--muted);font-size:12px}
 .wadd:hover{border-color:var(--brand);color:var(--brand)}
-.card{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:#fff;cursor:pointer;border-left:4px solid var(--c);transition:box-shadow .15s}
+.card{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:var(--sb,#fff);cursor:pointer;border-left:4px solid var(--c);transition:box-shadow .15s}
 .card:hover{box-shadow:0 4px 14px -6px rgba(0,0,0,.18)}
 .card .meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);font-weight:600}
 .card h4{margin:4px 0 6px;font-size:13px;line-height:1.3}
 .card .foot{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
 .net{font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--soft);color:var(--ink)}
-.badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;color:#fff;background:var(--sc)}
+.badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;color:var(--stx,#fff);background:var(--sb,var(--sc));display:inline-flex;align-items:center;gap:4px}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--sc)}
 .thumb{width:100%;aspect-ratio:4/3;border-radius:7px;background:var(--soft) center/cover no-repeat;margin-bottom:6px;display:grid;place-items:center;color:var(--muted);font-size:11px;font-weight:600}
 
 /* list */
@@ -150,7 +153,7 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 .preview .lk a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .flow{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .flow span{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--muted)}
-.flow span.on{background:var(--sc);color:#fff}
+.flow span.on{background:var(--sb,var(--sc));color:var(--stx,#fff);box-shadow:inset 0 0 0 1.5px var(--sc)}
 .flow em{font-style:normal;color:#c2bfb7}
 .hist{display:flex;flex-direction:column;gap:8px}
 .hi{display:flex;gap:9px;font-size:12.5px}
@@ -456,12 +459,12 @@ const OLD_REDES={igfb:['Instagram','Facebook'],app:['App Aspaen']};
 const limiteRed=n=>LIMITES[String(n).toLowerCase()]||5000;
 const siglaRed=n=>SIGLAS[String(n).toLowerCase()]||String(n).slice(0,3).toUpperCase();
 const ESTADOS=[
-  {id:'prog',n:'Programado',c:'var(--st-prog)',d:'Idea planeada en la parrilla'},
-  {id:'rev',n:'En revisión',c:'var(--st-rev)',d:'Pieza lista, pendiente de aprobación'},
-  {id:'aju',n:'En ajuste',c:'var(--st-aju)',d:'Dirección general solicitó cambios'},
-  {id:'apr',n:'Aprobado',c:'var(--st-apr)',d:'Listo para publicar'},
-  {id:'pub',n:'Publicado',c:'var(--st-pub)',d:'Ya está en la red'},
-  {id:'noap',n:'No aprobado',c:'#5b2333',d:'Dirección general la descartó'},
+  {id:'prog',n:'Programado',c:'var(--st-prog)',bg:'var(--sb-prog)',tx:'var(--tx-prog)',d:'Idea planeada en la parrilla'},
+  {id:'rev',n:'En revisión',c:'var(--st-rev)',bg:'var(--sb-rev)',tx:'var(--tx-rev)',d:'Pieza lista, pendiente de aprobación'},
+  {id:'aju',n:'En ajuste',c:'var(--st-aju)',bg:'var(--sb-aju)',tx:'var(--tx-aju)',d:'Dirección general solicitó cambios'},
+  {id:'apr',n:'Aprobado',c:'var(--st-apr)',bg:'var(--sb-apr)',tx:'var(--tx-apr)',d:'Listo para publicar'},
+  {id:'pub',n:'Publicado',c:'var(--st-pub)',bg:'var(--sb-pub)',tx:'var(--tx-pub)',d:'Ya está en la red'},
+  {id:'noap',n:'No aprobado',c:'#8b2f4a',bg:'var(--sb-noap)',tx:'var(--tx-noap)',d:'Dirección general la descartó'},
 ];
 const ROLES={
   direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true,admin:true,ajustes:true},
@@ -472,6 +475,8 @@ const ROLES={
 };
 const sede=id=>SEDES.find(s=>s.id===id)||SEDES[0];
 const est=id=>ESTADOS.find(e=>e.id===id)||ESTADOS[0];
+const RESULTADOS_ON=false; // Resultados e Informes: pendiente de aprobación
+const stVars=id=>{const e=est(id);return`--sc:${e.c};--sb:${e.bg};--stx:${e.tx}`};
 const nivel=p=>p.nivel||'Operativa';
 const normRedes=a=>{const out=[];(a||[]).forEach(r=>(OLD_REDES[r]||[r]).forEach(x=>{if(!out.includes(x))out.push(x)}));return out.length?out:['Instagram','Facebook']};
 
@@ -634,7 +639,7 @@ function shellHTML(){
       <button data-v="mes" class="${view==='mes'?'on':''}">Mes</button>
       <button data-v="semana" class="${view==='semana'?'on':''}">Semana</button>
       <button data-v="lista" class="${view==='lista'?'on':''}">Lista</button>
-      <button data-v="informes" class="${view==='informes'?'on':''}">Informes</button>
+      ${RESULTADOS_ON?`<button data-v="informes" class="${view==='informes'?'on':''}">Informes</button>`:''}
     </div>
     <div class="nav"><button onclick="move(-1)" aria-label="Anterior">‹</button><div class="lbl" id="lbl"></div><button onclick="move(1)" aria-label="Siguiente">›</button><button class="btn" style="margin-left:4px" onclick="goToday()">Hoy</button></div>
     <div class="grow"></div>
@@ -679,7 +684,7 @@ function toggleSede(id){if(sedeOn.has(id)&&sedeOn.size>1)sedeOn.delete(id);else 
 const visible=p=>sedeOn.has(p.sede)&&(!selNet||p.redes.includes(selNet))&&(!selSt||p.estado===selSt)&&(!selNiv||nivel(p)===selNiv);
 const marcas=k=>fechas.filter(f=>f.fecha===k&&(f.sede==='gen'||sedeOn.has(f.sede)));
 const netTags=p=>p.redes.map(r=>`<span class="net" title="${esc(r)}">${esc(siglaRed(r))}</span>`).join('');
-const badge=p=>{const e=est(p.estado);return`<span class="badge" style="--sc:${e.c}">${e.n}</span>`};
+const badge=p=>{const e=est(p.estado);return`<span class="badge" style="${stVars(p.estado)}">${e.n}</span>`};
 const isImg=v=>/\.(jpe?g|png|webp|gif)(\?|$)/i.test(v);
 
 // ---------- Vistas ----------
@@ -688,12 +693,12 @@ function render(){
   const v=document.getElementById('view');
   if(view==='mes')v.innerHTML=renderMonth();
   else if(view==='semana')v.innerHTML=renderWeek();
-  else if(view==='informes')v.innerHTML=renderReport();
+  else if(view==='informes'&&RESULTADOS_ON)v.innerHTML=renderReport();
   else v.innerHTML=renderList();
   renderSide();renderBanner();
 }
 const pendCls=p=>R().aprobar&&p.estado==='rev'?' pend':'';
-function cardHTML(p){return`<div class="card${pendCls(p)}" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="openPost('${p.id}')">
+function cardHTML(p){return`<div class="card${pendCls(p)}" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c};${stVars(p.estado)}" onclick="openPost('${p.id}')">
   ${thumbFor(p)}
   <div class="meta"><span>${p.hora} · ${esc(sede(p.sede).nombre)}</span></div>
   <h4>${esc(p.titulo)}</h4>
@@ -719,7 +724,7 @@ function renderMonth(){
     cells+=`<div class="mcell ${d.getMonth()!==m?'out':''} ${k===TODAY?'today':''} ${k===selDay?'sel':''}" onclick="dayClick('${k}')" ondragover="dragOver(event)" ondragleave="this.classList.remove('drop')" ondrop="dropOn(event,'${k}')">
       <span class="dnum">${d.getDate()}</span>
       ${marcas(k).map(markHTML).join('')}
-      ${items.slice(0,3).map(p=>`<div class="mitem${pendCls(p)}" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c}" onclick="event.stopPropagation();openPost('${p.id}')" title="${esc(sede(p.sede).nombre+' · '+p.titulo)}"><i class="st" style="background:${est(p.estado).c}"></i><span>${esc(p.titulo)}</span></div>`).join('')}
+      ${items.slice(0,3).map(p=>`<div class="mitem${pendCls(p)}" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c};${stVars(p.estado)}" onclick="event.stopPropagation();openPost('${p.id}')" title="${esc(sede(p.sede).nombre+' · '+p.titulo+' · '+est(p.estado).n)}"><span>${esc(p.titulo)}</span></div>`).join('')}
       ${items.length>3?`<div class="more">+${items.length-3} más</div>`:''}
       ${persDe(k).slice(0,2).map(x=>`<div class="mitem personal" onclick="event.stopPropagation();openPersonal('${x.id}')" title="Personal · ${esc(x.titulo)}">🔒 <span>${esc(x.titulo)}</span></div>`).join('')}
       <div class="mdots">${marcas(k).length?'<b></b>':''}${items.slice(0,4).map(p=>`<i style="--c:${sede(p.sede).c}"></i>`).join('')}${persDe(k).length?'<i style="--c:#9a968e"></i>':''}</div>
@@ -789,7 +794,7 @@ function openNew(fecha){
 }
 const getPost=id=>id==='nuevo'?draft:posts.find(x=>x.id===id);
 // Etapas de trabajo de una publicación (pestañas)
-const ETAPAS=[{k:'brief',n:'Brief',d:'Planeación'},{k:'pieza',n:'Pieza',d:'Desarrollo y aprobación'},{k:'pub',n:'Publicación',d:'Datos y resultados'}];
+const ETAPAS=[{k:'brief',n:'Brief',d:'Planeación'},{k:'pieza',n:'Pieza',d:'Desarrollo y aprobación'},{k:'pub',n:'Publicación',d:RESULTADOS_ON?'Datos y resultados':'Datos de publicación'}];
 const etapaDe=e=>({prog:0,rev:1,aju:1,noap:1,apr:2,pub:2})[e]??0;
 let curTab=null;
 function tabPost(k){
@@ -801,7 +806,7 @@ function tabPost(k){
 function openPost(id){
   const p=getPost(id);if(!p)return;openId=id;
   const edit=canEdit(p),dis=edit?'':'disabled';
-  const flow=p.estado==='noap'?`<span class="on" style="--sc:${est('noap').c}">No aprobado</span>`:['prog','rev','apr','pub'].map(s=>`<span class="${p.estado===s||(s==='rev'&&p.estado==='aju')?'on':''}" style="--sc:${(p.estado==='aju'&&s==='rev')?'var(--st-aju)':est(s).c}">${s==='rev'&&p.estado==='aju'?'En ajuste':est(s).n}</span>`).join('<em>→</em>');
+  const flow=p.estado==='noap'?`<span class="on" style="${stVars('noap')}">No aprobado</span>`:['prog','rev','apr','pub'].map(s=>`<span class="${p.estado===s||(s==='rev'&&p.estado==='aju')?'on':''}" style="${stVars((p.estado==='aju'&&s==='rev')?'aju':s)}">${s==='rev'&&p.estado==='aju'?'En ajuste':est(s).n}</span>`).join('<em>→</em>');
   const team=perfiles.filter(x=>(x.activo&&!(ROLES[x.rol]||{}).oculto)||x.id===p.resp);
   const et=etapaDe(p.estado),nuevo=id==='nuevo';
   const def=(curTab&&curTab.id===id&&curTab.estado===p.estado)?curTab.tab:ETAPAS[et].k;
@@ -854,7 +859,7 @@ function openPost(id){
     </section>
 
     <section class="tp" data-t="pub" hidden>
-      ${p.estado==='pub'?pubCardHTML(p)+resultadosHTML(p):p.estado==='apr'?`<div class="tp-h"><b>Lista para publicar</b><span>Dirección general aprobó la pieza. Programada para el ${p.fecha?fmtShort(p.fecha)+', '+p.hora:'día que se defina'}.</span></div>
+      ${p.estado==='pub'?pubCardHTML(p)+(RESULTADOS_ON?resultadosHTML(p):''):p.estado==='apr'?`<div class="tp-h"><b>Lista para publicar</b><span>Dirección general aprobó la pieza. Programada para el ${p.fecha?fmtShort(p.fecha)+', '+p.hora:'día que se defina'}.</span></div>
         <div class="callout ok"><b>Al publicarla</b>Sube la pieza en ${esc(p.redes.join(', '))}, pega aquí el link y marca la publicación como publicada. La fecha y la hora quedan registradas automáticamente.</div>
         <label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(canPublish(p)||R().admin)?'':'disabled'}></label>`:`<p class="empty">Esta etapa se habilita cuando la pieza esté aprobada.</p>`}
     </section>
@@ -1024,7 +1029,7 @@ function getNotis(){
     if(p.estado==='aju'&&mia){const u=[...p.hist].reverse().find(h=>h.ajuste);out.push({id:'aju-'+p.id+'-'+(u?u.id:''),pid:p.id,tipo:'ajuste',urg:true,t,txt:'Ajustes solicitados: '+p.titulo,sub:u?u.texto.replace(/^Solicitó ajustes: /,''):cuando})}
     if(p.estado==='noap'&&mia)out.push({id:'noap-'+p.id,pid:p.id,tipo:'noap',urg:false,t,txt:'No aprobada: '+p.titulo,sub:cuando});
     if(p.estado==='prog'&&mia&&t!==null&&t>0&&t<2880)out.push({id:'tarde-'+p.id,pid:p.id,tipo:'tarde',urg:true,t,txt:p.titulo+' se publica '+tiempo(t)+' y aún no está en revisión',sub:'Envíala a revisión cuanto antes · '+lugar});
-    if(p.estado==='pub'&&!resultados[p.id]&&t!==null&&t<-7*1440&&(mia||me.rol==='com'))out.push({id:'res-'+p.id,pid:p.id,tipo:'resultados',urg:false,t,txt:'Registra los resultados: '+p.titulo,sub:'Publicada '+tiempo(t)+' · '+lugar});
+    if(RESULTADOS_ON&&p.estado==='pub'&&!resultados[p.id]&&t!==null&&t<-7*1440&&(mia||me.rol==='com'))out.push({id:'res-'+p.id,pid:p.id,tipo:'resultados',urg:false,t,txt:'Registra los resultados: '+p.titulo,sub:'Publicada '+tiempo(t)+' · '+lugar});
     if(p.estado==='rev'&&!r.aprobar&&mia&&t!==null&&t>0&&t<1440)out.push({id:'esp-'+p.id,pid:p.id,tipo:'espera',urg:false,t,txt:p.titulo+' se publica '+tiempo(t)+' y sigue esperando aprobación',sub:lugar});
   });
   return out.sort((a,b)=>(b.urg-a.urg)||((a.t??9e9)-(b.t??9e9)));
@@ -1135,7 +1140,7 @@ function totales(pid){
   t.leads=(r.leads||[]).reduce((a,l)=>a+(Number(l.n)||0),0);t.inter=t.likes+t.coment+t.compart+t.guard;return t;
 }
 function resBadge(p){
-  if(p.estado!=='pub')return'';const t=totales(p.id);
+  if(!RESULTADOS_ON||p.estado!=='pub')return'';const t=totales(p.id);
   return t?`<span class="res-dot">${fmtN(t.inter)} interacciones</span>`:`<span class="res-dot falta">Faltan resultados</span>`;
 }
 function leadRow(l){return`<div class="row3 leadrow" style="margin-bottom:6px"><label class="f">Cantidad<input type="number" min="1" class="l_n" value="${Number(l.n)||1}"></label><label class="f">Origen<select class="l_o">${ORIGENES.map(o=>`<option ${o===l.origen?'selected':''}>${o}</option>`).join('')}</select></label><label class="f">Nota<input class="l_t" value="${esc(l.nota||'')}" placeholder="Ej. pregunta por cupos de transición"></label></div>`}
