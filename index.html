@@ -463,17 +463,17 @@ const siglaRed=n=>SIGLAS[String(n).toLowerCase()]||String(n).slice(0,3).toUpperC
 const ESTADOS=[
   {id:'prog',n:'Programado',c:'var(--st-prog)',bg:'var(--sb-prog)',tx:'var(--tx-prog)',d:'Idea planeada en la parrilla'},
   {id:'rev',n:'En revisión',c:'var(--st-rev)',bg:'var(--sb-rev)',tx:'var(--tx-rev)',d:'Pieza lista, pendiente de aprobación'},
-  {id:'aju',n:'En ajuste',c:'var(--st-aju)',bg:'var(--sb-aju)',tx:'var(--tx-aju)',d:'Dirección general solicitó cambios'},
+  {id:'aju',n:'En ajuste',c:'var(--st-aju)',bg:'var(--sb-aju)',tx:'var(--tx-aju)',d:'Se solicitaron cambios'},
   {id:'apr',n:'Aprobado',c:'var(--st-apr)',bg:'var(--sb-apr)',tx:'var(--tx-apr)',d:'Listo para publicar'},
   {id:'pub',n:'Publicado',c:'var(--st-pub)',bg:'var(--sb-pub)',tx:'var(--tx-pub)',d:'Ya está en la red'},
-  {id:'noap',n:'No aprobado',c:'#8b2f4a',bg:'var(--sb-noap)',tx:'var(--tx-noap)',d:'Dirección general la descartó'},
+  {id:'noap',n:'No aprobado',c:'#8b2f4a',bg:'var(--sb-noap)',tx:'var(--tx-noap)',d:'Se descartó en la revisión'},
 ];
 const ROLES={
-  direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,publicar:false,fechas:true,admin:true,ajustes:true},
-  dev:{n:'Desarrollador',c:'#555b66',aprobar:true,publicar:true,fechas:true,admin:true,oculto:true,ajustes:true},
-  com:{n:'Comunicadora',c:'#8a5bb8',aprobar:false,publicar:true,fechas:true,ajustes:true},
-  cm:{n:'Community manager',c:'#d9822b',aprobar:false,publicar:true,fechas:false},
-  prac:{n:'Practicante',c:'#2f7d5b',aprobar:false,publicar:false,fechas:false},
+  direccion:{n:'Dirección general',c:'#1f3a5f',aprobar:true,principal:true,publicar:false,fechas:true,admin:true,ajustes:true},
+  dev:{n:'Desarrollador',c:'#555b66',aprobar:true,principal:true,publicar:true,fechas:true,admin:true,oculto:true,ajustes:true},
+  com:{n:'Comunicadora',c:'#8a5bb8',aprobar:true,publicar:true,fechas:true,ajustes:true},
+  cm:{n:'Community manager',c:'#d9822b',aprobar:true,publicar:true,fechas:false},
+  prac:{n:'Practicante',c:'#2f7d5b',aprobar:true,publicar:false,fechas:false},
 };
 const sede=id=>SEDES.find(s=>s.id===id)||SEDES[0];
 const est=id=>ESTADOS.find(e=>e.id===id)||ESTADOS[0];
@@ -703,7 +703,7 @@ function render(){
   else v.innerHTML=renderList();
   renderSide();renderBanner();
 }
-const pendCls=p=>R().aprobar&&p.estado==='rev'?' pend':'';
+const pendCls=p=>R().principal&&p.estado==='rev'?' pend':'';
 function cardHTML(p){return`<div class="card${pendCls(p)}" draggable="true" ondragstart="dragStart(event,'${p.id}')" style="--c:${sede(p.sede).c};${stVars(p.estado)}" onclick="openPost('${p.id}')">
   ${thumbFor(p)}
   <div class="meta"><span>${p.hora} · ${esc(sede(p.sede).nombre)}</span></div>
@@ -777,7 +777,7 @@ function renderSide(){
   document.getElementById('kTitle').textContent=label;
   const c=id=>inR.filter(p=>p.estado===id).length;
   document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${inR.length}</b><span>Publicaciones</span></div><div class="kpi"><b>${c('rev')}</b><span>Por aprobar</span></div><div class="kpi"><b>${c('aju')}</b><span>En ajuste</span></div><div class="kpi"><b>${c('pub')}</b><span>Publicadas</span></div>`;
-  const dir=!!R().aprobar;
+  const dir=!!R().principal;
   const list=posts.filter(p=>(dir?p.estado==='rev':(p.estado==='rev'||p.estado==='aju'))&&sedeOn.has(p.sede)).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9'));
   document.getElementById('inboxTitle').textContent=dir?'Pendientes de tu aprobación':'En revisión y ajuste';
   document.getElementById('inbox').innerHTML=list.length?list.map(p=>`<div class="inbox-item" onclick="openPost('${p.id}')"><i class="st" style="background:${est(p.estado).c};margin-top:5px"></i><div><b>${esc(p.titulo)}</b><small>${esc(sede(p.sede).nombre)}${p.fecha?' · '+fmtShort(p.fecha):''} · ${est(p.estado).n}</small></div></div>`).join(''):'<p class="empty">No hay publicaciones pendientes.</p>';
@@ -855,10 +855,10 @@ function openPost(id){
     </section>
 
     <section class="tp" data-t="pieza" hidden>
-      <div class="tp-h"><b>Desarrollo de la pieza</b><span>La pieza terminada y el texto que la acompaña, listos para la revisión de Dirección general.</span></div>
+      <div class="tp-h"><b>Desarrollo de la pieza</b><span>La pieza terminada y el texto que la acompaña, listos para revisión y aprobación.</span></div>
       ${p.estado==='aju'&&ultAj?`<div class="callout aj"><b>Ajustes solicitados</b>${esc(ultAj.texto.replace(/^Solicitó ajustes: /,''))}<small>${esc((perfil(ultAj.autor)||{nombre:''}).nombre)} · ${new Date(ultAj.created_at).toLocaleDateString('es-CO',{day:'numeric',month:'short'})}</small></div>`:''}
       ${p.estado==='noap'&&ultAj?`<div class="callout no"><b>No aprobada</b>${esc(ultAj.texto.replace(/^No aprobó la publicación:? ?/,'')||'Sin motivo indicado')}</div>`:''}
-      ${p.estado==='rev'?`<div class="callout rev"><b>En revisión</b>Dirección general está revisando esta pieza.</div>`:''}
+      ${p.estado==='rev'?`<div class="callout rev"><b>En revisión</b>La pieza está lista para que alguien del equipo la revise y la apruebe.</div>`:''}
       <label class="f">Pieza terminada (link de Drive, Canva o imagen)<input id="e_pieza" value="${esc(p.pieza)}" placeholder="https://drive.google.com/…" oninput="prevPieza()" ${dis}></label>
       <div class="preview" id="pv"></div>
       <label class="f">Caption<textarea id="e_caption" placeholder="Texto de la publicación…" oninput="countCap()" ${dis}>${esc(p.caption)}</textarea></label>
@@ -867,7 +867,7 @@ function openPost(id){
     </section>
 
     <section class="tp" data-t="pub" hidden>
-      ${p.estado==='pub'?pubCardHTML(p)+(RESULTADOS_ON?resultadosHTML(p):''):p.estado==='apr'?`<div class="tp-h"><b>Lista para publicar</b><span>Dirección general aprobó la pieza. Programada para el ${p.fecha?fmtShort(p.fecha)+', '+p.hora:'día que se defina'}.</span></div>
+      ${p.estado==='pub'?pubCardHTML(p)+(RESULTADOS_ON?resultadosHTML(p):''):p.estado==='apr'?`<div class="tp-h"><b>Lista para publicar</b><span>La pieza fue aprobada. Programada para el ${p.fecha?fmtShort(p.fecha)+', '+p.hora:'día que se defina'}.</span></div>
         <div class="callout ok"><b>Al publicarla</b>Sube la pieza en ${esc(p.redes.join(', '))}, pega aquí el link y marca la publicación como publicada. La fecha y la hora quedan registradas automáticamente.</div>
         <label class="f">Link de la publicación en la red<input id="e_linkPub" value="${esc(p.linkPub)}" placeholder="https://instagram.com/p/…" ${(canPublish(p)||R().admin)?'':'disabled'}></label>`:`<p class="empty">Esta etapa se habilita cuando la pieza esté aprobada.</p>`}
     </section>
@@ -959,10 +959,10 @@ function renderActions(p){
     if(edit)a.push(`<button class="btn" onclick="act('guardar')">Guardar</button>`);
     if((p.estado==='prog'||p.estado==='aju')&&edit)a.push(`<button class="btn main" onclick="act('rev')">Enviar a revisión</button>`);
     if(p.estado==='rev'&&r.aprobar){a.push(`<button class="btn warn" onclick="act('aju')">Solicitar ajustes</button>`);a.push(`<button class="btn warn" style="border-color:#5b2333;color:#5b2333" onclick="act('noap')">No aprobar</button>`);a.push(`<button class="btn ok" onclick="act('apr')">Aprobar</button>`)}
-    if(p.estado==='noap'&&r.aprobar)a.push(`<button class="btn" onclick="act('aju')">Reabrir y solicitar ajustes</button>`);
+    if(p.estado==='noap'&&r.admin)a.push(`<button class="btn" onclick="act('aju')">Reabrir y solicitar ajustes</button>`);
     if(p.estado==='rev'&&!r.aprobar)a.push(`<span class="note" style="flex:1">Pendiente de aprobación de Dirección general.</span>`);
     if(p.estado==='apr'&&canPublish(p))a.push(`<button class="btn main" onclick="act('pub')">Marcar como publicada</button>`);
-    if(p.estado==='apr'&&r.aprobar)a.push(`<button class="btn warn" onclick="act('aju')">Devolver a ajuste</button>`);
+    if(p.estado==='apr'&&r.admin)a.push(`<button class="btn warn" onclick="act('aju')">Devolver a ajuste</button>`);
     if(canDelete(p))a.push(`<button class="btn" style="margin-left:auto;color:var(--st-aju)" onclick="act('borrar')">Eliminar</button>`);
     a.push(`<button class="btn" ${canDelete(p)?'':'style="margin-left:auto"'} onclick="act('dup')">Duplicar a otra sede</button>`);
   }
@@ -1033,17 +1033,26 @@ function getNotis(){
   posts.forEach(p=>{
     const t=minutosPara(p),mia=p.resp===me.id||p.creado_por===me.id,lugar=sede(p.sede).nombre;
     const cuando=p.fecha?`${fmtShort(p.fecha)}, ${p.hora} · ${lugar}`:lugar;
-    if(p.estado==='rev'&&r.aprobar)out.push({id:'rev-'+p.id,pid:p.id,tipo:'aprobar',urg:t!==null&&t<2880,t,txt:'Pendiente de tu aprobación: '+p.titulo,sub:t===null?cuando:(t<0?'Debía publicarse '+tiempo(t):'Se publica '+tiempo(t))+' · '+lugar});
+    if(p.estado==='rev'&&r.principal)out.push({id:'rev-'+p.id,pid:p.id,tipo:'aprobar',urg:t!==null&&t<2880,t,txt:'Pendiente de tu aprobación: '+p.titulo,sub:t===null?cuando:(t<0?'Debía publicarse '+tiempo(t):'Se publica '+tiempo(t))+' · '+lugar});
     if(p.estado==='apr'&&canPublish(p)&&t!==null&&t<1440)out.push({id:'pub-'+p.id+(t<0?'-tarde':''),pid:p.id,tipo:'publicar',urg:true,t,txt:(t<0?'Publicación atrasada: ':'Publicar '+tiempo(t)+': ')+p.titulo,sub:cuando+' · ya está aprobada'});
     if(p.estado==='aju'&&mia){const u=[...p.hist].reverse().find(h=>h.ajuste);out.push({id:'aju-'+p.id+'-'+(u?u.id:''),pid:p.id,tipo:'ajuste',urg:true,t,txt:'Ajustes solicitados: '+p.titulo,sub:u?u.texto.replace(/^Solicitó ajustes: /,''):cuando})}
     if(p.estado==='noap'&&mia)out.push({id:'noap-'+p.id,pid:p.id,tipo:'noap',urg:false,t,txt:'No aprobada: '+p.titulo,sub:cuando});
     if(p.estado==='prog'&&mia&&t!==null&&t>0&&t<2880)out.push({id:'tarde-'+p.id,pid:p.id,tipo:'tarde',urg:true,t,txt:p.titulo+' se publica '+tiempo(t)+' y aún no está en revisión',sub:'Envíala a revisión cuanto antes · '+lugar});
     if(RESULTADOS_ON&&p.estado==='pub'&&!resultados[p.id]&&t!==null&&t<-7*1440&&(mia||me.rol==='com'))out.push({id:'res-'+p.id,pid:p.id,tipo:'resultados',urg:false,t,txt:'Registra los resultados: '+p.titulo,sub:'Publicada '+tiempo(t)+' · '+lugar});
-    if(p.estado==='rev'&&!r.aprobar&&mia&&t!==null&&t>0&&t<1440)out.push({id:'esp-'+p.id,pid:p.id,tipo:'espera',urg:false,t,txt:p.titulo+' se publica '+tiempo(t)+' y sigue esperando aprobación',sub:lugar});
+    if(p.estado==='rev'&&!r.principal&&mia&&t!==null&&t>0&&t<1440)out.push({id:'esp-'+p.id,pid:p.id,tipo:'espera',urg:false,t,txt:p.titulo+' se publica '+tiempo(t)+' y sigue esperando aprobación',sub:lugar});
+    // Decisiones tomadas por otras personas: avisar a Dirección general
+    if(me.rol==='direccion')p.hist.forEach(h=>{
+      const m=/^(Aprobó la publicación|Solicitó ajustes|No aprobó la publicación)/.exec(h.texto);if(!m||getVistas().has('dec-'+h.id))return;
+      const a=perfil(h.autor);if(!a||a.rol==='direccion'||a.rol==='dev')return;
+      const hace=(new Date()-new Date(h.created_at))/60000;if(hace>10*1440)return;
+      const verbo={'Aprobó la publicación':'aprobó','Solicitó ajustes':'pidió ajustes a','No aprobó la publicación':'no aprobó'}[m[1]];
+      const det=h.texto.replace(/^(Aprobó la publicación|Solicitó ajustes|No aprobó la publicación):? ?/,'');
+      out.push({id:'dec-'+h.id,pid:p.id,tipo:verbo==='aprobó'?'decision':verbo==='no aprobó'?'noap':'ajuste',urg:false,t:-hace,txt:a.nombre.split(' ')[0]+' '+verbo+' «'+p.titulo+'»',sub:(det?det+' · ':'')+tiempo(-hace)+' · '+lugar});
+    });
   });
   return out.sort((a,b)=>(b.urg-a.urg)||((a.t??9e9)-(b.t??9e9)));
 }
-const NOTI_ICON={resultados:'📊',aprobar:'🕓',publicar:'📣',ajuste:'✏️',noap:'⛔',tarde:'⏰',espera:'⏳'};
+const NOTI_ICON={decision:'👍',resultados:'📊',aprobar:'🕓',publicar:'📣',ajuste:'✏️',noap:'⛔',tarde:'⏰',espera:'⏳'};
 const vistasKey=()=>'parrilla-vistas-'+me.id;
 function getVistas(){try{return new Set(JSON.parse(localStorage.getItem(vistasKey())||'[]'))}catch(e){return new Set()}}
 function setVista(id){const v=getVistas();v.add(id);try{localStorage.setItem(vistasKey(),JSON.stringify([...v].slice(-400)))}catch(e){}}
@@ -1062,7 +1071,7 @@ function cerrarNube(id){setVista(id);const el=document.querySelector(`.nube[data
 function abrirNoti(id,pid){setVista(id);toggleBell(false);cerrarNube(id);openPost(pid)}
 function renderBanner(){
   const el=document.getElementById('aprBanner');if(!el)return;
-  if(!R().aprobar){el.innerHTML='';return}
+  if(!R().principal){el.innerHTML='';return}
   const pend=posts.filter(p=>p.estado==='rev').sort((a,b)=>(minutosPara(a)??9e9)-(minutosPara(b)??9e9));
   if(!pend.length){el.innerHTML='';return}
   el.innerHTML=`<div class="apr-banner"><div class="ab-t"><b>${pend.length===1?'Tienes 1 publicación pendiente de aprobación':'Tienes '+pend.length+' publicaciones pendientes de aprobación'}</b><span>Revísalas para que el equipo pueda publicarlas a tiempo.</span></div><div class="ab-list">${pend.slice(0,4).map(p=>{const t=minutosPara(p);return`<button onclick="openPost('${p.id}')"><i class="st" style="background:${sede(p.sede).c}"></i>${esc(p.titulo)}<small>${t===null?'sin fecha':(t<0?'atrasada':tiempo(t))}</small></button>`}).join('')}${pend.length>4?`<button onclick="selSt='rev';buildFilters();view='lista';render()">Ver todas (${pend.length})</button>`:''}</div><button class="btn ok" onclick="openPost('${pend[0].id}')">Revisar ahora</button></div>`;
