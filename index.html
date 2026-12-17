@@ -333,6 +333,7 @@ label.f input:disabled,label.f select:disabled,label.f textarea:disabled{backgro
 .parte{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}.parte .pn{padding-top:9px}.parte .xx{padding-top:6px}.parte .pn{font-size:12px;font-weight:700;color:var(--brand);min-width:66px}
 .parte textarea,.lnk textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;background:#fff;line-height:1.4;resize:none;overflow:hidden;min-height:38px;field-sizing:content}
 label.f .lnk textarea{min-height:38px;resize:none}
+label.f textarea.est{min-height:120px;resize:vertical;line-height:1.5;overflow:hidden}
 #i_refs .lnk{margin-bottom:6px}
 .xx{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
 .netbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -899,9 +900,9 @@ function ideaHTML(p,dis){
   const partes=i.partes.length?i.partes:[''];
   return`<div class="idea"><div class="idea-h">💡 Idea de contenido <span>Cómo se va a construir la pieza</span></div>
     <label class="f">Objetivo: ¿qué queremos lograr o mostrar?<textarea id="i_obj" rows="2" placeholder="Ej. Mostrar cómo viven los niños la novena y motivar a las familias a participar" ${dis}>${esc(i.objetivo)}</textarea></label>
-    <div><div class="lbl">Estructura <span style="font-weight:500">(qué va en cada ${et.toLowerCase()})</span></div>
-      <div id="i_partes">${partes.map((t,k)=>parteRow(t,k,et,dis)).join('')}</div>
-      ${dis?'':`<button type="button" class="btn sm" id="i_addp" onclick="addParte()">+ Agregar ${et.toLowerCase()}</button>`}</div>
+    <label class="f">Estructura <span style="font-weight:500">(qué va en cada ${et.toLowerCase()}, todo en un solo texto)</span><textarea id="i_est" class="ag est" placeholder="Ej.
+${et} 1: Portada con foto de los niños y el título
+${et} 2: …" ${dis}>${esc(partes.length===1?partes[0]:partes.filter(Boolean).map((t,k)=>et+' '+(k+1)+': '+t).join('\n'))}</textarea></label>
     <label class="f">Material para usar <span style="font-weight:500">(carpeta de fotos o videos)</span><div class="lnk"><textarea id="i_mat" class="ag" rows="1" placeholder="https://drive.google.com/…" ${dis}>${esc(i.material)}</textarea>${linkBtn(i.material)}</div></label>
     <div><div class="lbl">Referencias <span style="font-weight:500">(videos o posts de ejemplo)</span></div>
       <div id="i_refs">${(i.refs.length?i.refs:['']).map(u=>refRow(u,dis)).join('')}</div>
@@ -919,7 +920,7 @@ document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('tex
 new MutationObserver(()=>requestAnimationFrame(()=>growAll())).observe(document.documentElement,{childList:true,subtree:true});
 addEventListener('resize',()=>growAll());
 document.addEventListener('click',()=>requestAnimationFrame(()=>growAll()));
-function readIdea(){const v=id=>(document.getElementById(id)||{}).value||'';return{objetivo:v('i_obj').trim(),partes:[...document.querySelectorAll('.i_parte')].map(x=>x.value.trim()).filter(Boolean),material:v('i_mat').trim(),refs:[...document.querySelectorAll('.i_ref')].map(x=>x.value.trim()).filter(Boolean)}}
+function readIdea(){const v=id=>(document.getElementById(id)||{}).value||'';return{objetivo:v('i_obj').trim(),partes:[v('i_est').trim()].filter(Boolean),material:v('i_mat').trim(),refs:[...document.querySelectorAll('.i_ref')].map(x=>x.value.trim()).filter(Boolean)}}
 function pubCuando(p){
   if(p.publicadoAt)return new Date(p.publicadoAt);
   const h=[...p.hist].reverse().find(h=>/^Marcó como publicada/.test(h.texto));if(h)return new Date(h.created_at);
